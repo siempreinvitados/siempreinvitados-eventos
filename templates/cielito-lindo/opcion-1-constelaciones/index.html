@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dos cielitos lindos (opción 1)</title>
+  <meta name="description" content="Plantilla Cielito Lindo, opción 1: bautizo y presentación, cada festejado a pantalla completa. Datos de ejemplo.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300;400;500&family=Rye&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/cielito.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase (RSVP y contador de visitas). La plantilla NO lo carga para no
+       escribir en producción al probarla. En una invitación real, descomentar
+       estas 4 líneas y poner INVITACION.id en invitacion.js. Ver README.md
+       en la raíz ("Cómo conectar un proyecto nuevo").
+  <script src="/shared/firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
+  <script src="/shared/firebase-connect.js" defer></script>
+  -->
+</head>
+<body>
+
+  <!-- Apertura: las nubes cubren la pantalla y, encima, un aviso discreto pide
+       ajustar el volumen y tocar para ver y escuchar la invitación. El toque
+       abre las nubes y arranca la música (los navegadores solo permiten
+       sonido tras un toque). Si nadie toca, a los 4 s abre sola, en silencio.
+       Las nubes son de distinto tamaño y están en tres planos (z): las de
+       atrás chicas y tenues, las de enfrente más grandes; cada una se va a su
+       lado en su propio momento (data-t = cuándo empieza a irse, en segundos).
+       Sin GSAP se quita sola con una animación CSS; con movimiento reducido
+       no se muestra. Es un <button>, así que también abre con Enter o Espacio. -->
+  <button class="intro-clouds" id="introClouds" type="button">
+    <span class="ic-veil" aria-hidden="true"></span>
+    <span class="ic" aria-hidden="true" data-z="0" data-t=".30" style="--x:6%;  --y:13%; --w:22vw" data-cl="nubeSuave" data-cl-arg="5"></span>
+    <span class="ic" aria-hidden="true" data-z="0" data-t=".55" style="--x:64%; --y:33%; --w:26vw" data-cl="nubeSuave" data-cl-arg="23"></span>
+    <span class="ic" aria-hidden="true" data-z="0" data-t=".15" style="--x:20%; --y:71%; --w:24vw" data-cl="nubeSuave" data-cl-arg="41"></span>
+    <span class="ic" aria-hidden="true" data-z="1" data-t=".20" style="--x:56%; --y:7%;  --w:34vw" data-cl="nubeSuave" data-cl-arg="62"></span>
+    <span class="ic" aria-hidden="true" data-z="1" data-t=".45" style="--x:-8%; --y:43%; --w:38vw" data-cl="nubeSuave" data-cl-arg="88"></span>
+    <span class="ic" aria-hidden="true" data-z="1" data-t="0"   style="--x:58%; --y:63%; --w:36vw" data-cl="nubeSuave" data-cl-arg="104"></span>
+    <span class="ic" aria-hidden="true" data-z="2" data-t=".10" style="--x:-16%; --y:20%; --w:50vw" data-cl="nubeSuave" data-cl-arg="131"></span>
+    <span class="ic" aria-hidden="true" data-z="2" data-t=".30" style="--x:40%; --y:80%; --w:52vw" data-cl="nubeSuave" data-cl-arg="157"></span>
+    <span class="ic-gate">
+      <span class="ic-gate-note" aria-hidden="true" data-cl="notas"></span>
+      <span class="ic-gate-line">Ajusta el volumen de tu dispositivo</span>
+      <span class="ic-gate-cta" id="introCta">Toca para ver y escuchar la invitación</span>
+      <span class="ic-gate-timer" aria-hidden="true"></span>
+    </span>
+  </button>
+
+  <main>
+
+    <!-- =====================================================================
+         PORTADA: los dos festejados. Con GSAP esta sección se queda fija
+         (pin): al hacer scroll el azul de Valentina sube suave desde abajo,
+         con un borde difuminado, y su información ya se ve mientras sube.
+         Sin GSAP o con movimiento reducido, quedan apiladas.
+         ===================================================================== -->
+    <section class="duo" id="duo">
+      <div class="duo-stage">
+
+        <!-- ===== El bautizo de Mateo (blanco y dorado) ===== -->
+        <article class="scene scene-mateo" aria-label="El bautizo de Mateo">
+          <div class="scene-top" aria-hidden="true">
+            <div class="picado picado-a" id="picadoMateoA"></div>
+          </div>
+
+          <div class="scene-content">
+            <div class="scene-head">
+              <p class="title-rancho">Estás cordialmente invitado</p>
+            </div>
+            <figure class="scene-photo"><img src="resources/profile/profile1.png" alt="Mateo" width="1024" height="1046" decoding="async" fetchpriority="high"></figure>
+            <h1 class="scene-title"><span class="scene-kind">El bautizo de</span><span class="scene-name">Mateo</span></h1>
+            <div class="scene-people">
+              <p class="person"><span>Sus papás</span>Carlos Hernández y Lucía Ruiz</p>
+              <p class="person"><span>Sus padrinos</span>Luis Morales y Ana Torres</p>
+            </div>
+            <a class="today-pill" id="todayPill" href="#evento" hidden>Hoy es el día: ver horarios y ubicaciones</a>
+          </div>
+        </article>
+
+        <!-- ===== La presentación de Valentina (azul rey) ===== -->
+        <article class="scene scene-valentina" aria-label="La presentación de Valentina">
+          <div class="cl-stars" id="starsValentina" aria-hidden="true"></div>
+          <div class="scene-top" aria-hidden="true">
+            <div class="picado picado-a" id="picadoValentinaA"></div>
+          </div>
+
+          <div class="scene-content">
+            <div class="scene-head">
+              <p class="title-rancho">También celebramos</p>
+            </div>
+            <figure class="scene-photo"><img src="resources/profile/profile2.png" alt="Valentina" width="1004" height="706" decoding="async"></figure>
+            <h2 class="scene-title"><span class="scene-kind">La presentación de</span><span class="scene-name">Valentina</span></h2>
+            <div class="scene-people">
+              <p class="person"><span>Sus papás</span>Carlos Hernández y Lucía Ruiz</p>
+              <p class="person"><span>Sus padrinos</span>Jorge Díaz y Sofía Rivas</p>
+            </div>
+          </div>
+
+          <div class="cl-talavera scene-sill"></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Secciones: un solo cielo que cambia dos veces. Después de la noche
+         de Valentina amanece (.sec-dawn) y las secciones de día van en crema
+         y dorado, con nubes; luego anochece (.sec-dusk) y las de noche van
+         en azul rey, con estrellas. El papel picado separa las secciones.
+         ===================================================================== -->
+
+    <!-- ===== DEDICATORIA (crema) ===== -->
+    <section class="sec sec-cream sec-dawn dedicatoria" id="dedicatoria">
+      <div class="picado picado-sep" id="sepDedicatoria" aria-hidden="true"></div>
+      <div class="sec-sky" aria-hidden="true">
+        <span class="drift dc-1" data-cl="nube"></span>
+        <span class="drift dc-2" data-cl="nube"></span>
+      </div>
+      <div class="cl-divider"><span data-cl="mono"></span></div>
+      <div class="gracias">
+        <p><span>A Dios</span>damos gracias por el don de la vida.</p>
+        <p><span>A nuestros papás</span>por esperarnos con amor y recibirnos con alegría.</p>
+        <p><span>A nuestros padrinos</span>por guiarnos en el camino de la fe.</p>
+        <p><span>Y a ti</span>por acompañarnos en este día tan importante.</p>
+      </div>
+      <!-- El violín se asoma detrás de una nube -->
+      <div class="hideout hideout-ded" aria-hidden="true">
+        <div class="cl-peek-window"><div class="cl-peek" data-from="bottom"><span data-cl="violin"></span></div></div>
+        <span class="hideout-cloud" data-cl="nube"></span>
+      </div>
+    </section>
+
+    <!-- ===== EVENTO (crema): fecha, horarios y ubicaciones en un ventanal ===== -->
+    <section class="sec sec-cream evento" id="evento">
+      <div class="picado picado-sep" id="sepEvento" aria-hidden="true"></div>
+      <div class="panel-wrap">
+        <div class="panel">
+          <p class="ev-intro">Acompáñanos a festejar el día</p>
+          <p class="ev-month">Marzo</p>
+          <div class="ev-daterow">
+            <span class="ev-side">Sábado</span>
+            <span class="ev-daynum">13</span>
+            <span class="ev-side">2027</span>
+          </div>
+          <span class="panel-greca" data-cl="greca" aria-hidden="true"></span>
+
+          <ol class="timeline">
+            <li class="stop stop-bautizo">
+              <span class="stop-time">12:00 h</span>
+              <div class="stop-body">
+                <h3>Bautizo de Mateo</h3>
+                <p>Parroquia de San José<br><small>Av. Juárez 120, Centro</small></p>
+                <a class="link-btn" href="#" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+              </div>
+            </li>
+            <li class="stop stop-presentacion">
+              <span class="stop-time">13:00 h</span>
+              <div class="stop-body">
+                <h3>Presentación de Valentina</h3>
+                <p>En la misma parroquia</p>
+              </div>
+            </li>
+            <li class="stop stop-fiesta">
+              <span class="stop-time">15:00 h</span>
+              <div class="stop-body">
+                <h3>Recepción</h3>
+                <p>Jardín Los Arcos<br><small>Camino Real 45, San Pedro</small></p>
+                <a class="link-btn" href="#" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+              </div>
+            </li>
+          </ol>
+          <div class="cl-botonadura panel-sill"></div>
+        </div>
+        <div class="cl-peek-window peek-panel" aria-hidden="true"><div class="cl-peek" data-from="left"><span data-cl="guitarra"></span></div></div>
+      </div>
+    </section>
+
+    <!-- ===== CUENTA REGRESIVA (crema) ===== -->
+    <section class="sec sec-cream cuenta" id="cuenta">
+      <div class="picado picado-sep" id="sepCuenta" aria-hidden="true"></div>
+      <div class="sec-sky" aria-hidden="true">
+        <span class="drift dc-3" data-cl="nube"></span>
+        <span class="drift dc-4" data-cl="nube"></span>
+      </div>
+      <!-- El mariachi del cielito: sus instrumentos se dibujan al llegar -->
+      <div class="mariachi-row" aria-hidden="true">
+        <span class="cl-draw" data-cl="violin"></span>
+        <span class="cl-draw" data-cl="guitarron"></span>
+        <span class="cl-draw" data-cl="guitarra"></span>
+        <!-- notitas que suben mientras tocan (van después de los instrumentos para no mover su nth-child) -->
+        <i class="mr-note mr-n-rosa" style="--nx:-84px;--ny:10px;--d:0s;--dx:-14px"><svg viewBox="0 0 16 24" aria-hidden="true"><ellipse cx="6" cy="19" rx="4.6" ry="3.4" transform="rotate(-22 6 19)" fill="currentColor"/><path d="M10.2 18.2V3c.8 3.8 5.6 5 4.3 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i class="mr-note mr-n-oro" style="--nx:-68px;--ny:18px;--d:1.3s;--dx:10px"><svg viewBox="0 0 12 24" aria-hidden="true"><ellipse cx="5.6" cy="19" rx="4.6" ry="3.4" transform="rotate(-22 5.6 19)" fill="currentColor"/><path d="M9.8 18.2V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i>
+        <i class="mr-note mr-n-azul" style="--nx:-8px;--ny:-6px;--d:0.5s;--dx:12px"><svg viewBox="0 0 27 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="5.6" cy="19.5" rx="4.4" ry="3.3" transform="rotate(-22 5.6 19.5)"/><ellipse cx="20" cy="17" rx="4.4" ry="3.3" transform="rotate(-22 20 17)"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M9.7 18.6V5.4M24.1 16.1V2.9" stroke-width="1.7"/><path d="M9.7 5.4 24.1 2.9" stroke-width="3.4"/></g></svg></i>
+        <i class="mr-note mr-n-rosa" style="--nx:8px;--ny:4px;--d:1.8s;--dx:-12px"><svg viewBox="0 0 12 24" aria-hidden="true"><ellipse cx="5.6" cy="19" rx="4.6" ry="3.4" transform="rotate(-22 5.6 19)" fill="currentColor"/><path d="M9.8 18.2V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i>
+        <i class="mr-note mr-n-oro" style="--nx:70px;--ny:12px;--d:0.9s;--dx:-10px"><svg viewBox="0 0 16 24" aria-hidden="true"><ellipse cx="6" cy="19" rx="4.6" ry="3.4" transform="rotate(-22 6 19)" fill="currentColor"/><path d="M10.2 18.2V3c.8 3.8 5.6 5 4.3 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i class="mr-note mr-n-azul" style="--nx:86px;--ny:20px;--d:2.1s;--dx:12px"><svg viewBox="0 0 27 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="5.6" cy="19.5" rx="4.4" ry="3.3" transform="rotate(-22 5.6 19.5)"/><ellipse cx="20" cy="17" rx="4.4" ry="3.3" transform="rotate(-22 20 17)"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M9.7 18.6V5.4M24.1 16.1V2.9" stroke-width="1.7"/><path d="M9.7 5.4 24.1 2.9" stroke-width="3.4"/></g></svg></i>
+      </div>
+      <h2 class="sec-title">Faltan para el gran día</h2>
+      <div class="countdown" id="countdown" role="timer" aria-label="Tiempo que falta para el evento">
+        <div><span data-cd="d">00</span><small>días</small></div>
+        <div><span data-cd="h">00</span><small>horas</small></div>
+        <div><span data-cd="m">00</span><small>minutos</small></div>
+        <div><span data-cd="s">00</span><small>segundos</small></div>
+      </div>
+      <button class="btn btn-ink" type="button" id="calOpen">Guardar en mi calendario</button>
+    </section>
+
+    <!-- ===== GALERÍA (azul: aquí anochece) ===== -->
+    <section class="sec sec-blue sec-dusk galeria" id="galeria">
+      <div class="picado picado-sep" id="sepGaleria" aria-hidden="true"></div>
+      <div class="cl-stars" id="starsGaleria" aria-hidden="true"></div>
+      <h2 class="sec-title">Nuestros momentos</h2>
+      <p class="lyric">Un par de ojitos lindos, cielito lindo…</p>
+      <div class="gallery-wrap">
+        <div class="gallery" id="galleryGrid"></div>
+        <!-- El guitarrón se asoma por detrás de las fotos (las trompetas
+             siempre salen en pareja, con CL.fanfarria) -->
+        <div class="cl-peek-window peek-gallery" aria-hidden="true"><div class="cl-peek" data-from="left"><span data-cl="guitarron"></span></div></div>
+      </div>
+      <button class="btn-replay" type="button" id="galleryReplay">Ver otra vez</button>
+    </section>
+
+    <!-- ===== CONFIRMACIÓN (azul) ===== -->
+    <section class="sec sec-blue rsvp" id="rsvp">
+      <div class="picado picado-sep" id="sepRsvp" aria-hidden="true"></div>
+      <div class="cl-stars" id="starsRsvp" aria-hidden="true"></div>
+      <h2 class="sec-title">¿Nos acompañas?</h2>
+
+      <div class="rsvp-card">
+        <!-- Ya confirmó en este navegador -->
+        <div class="rsvp-done" id="rsvpAlready" hidden>
+          <p class="rsvp-done-title">¡Ya confirmaste!</p>
+          <p class="rsvp-done-sub" id="rsvpAlreadyDetail"></p>
+          <button class="btn btn-ink" type="button" id="rsvpEdit" hidden>Editar confirmación</button>
+        </div>
+
+        <div class="rsvp-stepper" id="rsvpStepper">
+          <!-- Paso 1: ¿asiste? -->
+          <div class="rsvp-step is-active" id="step0">
+            <p class="rsvp-hint">Por favor confirma tu asistencia</p>
+            <div class="attend">
+              <button class="attend-option" type="button" data-attend="si" aria-pressed="false">
+                <strong>Sí asistiré</strong><span>¡Allá estaré!</span>
+              </button>
+              <button class="attend-option" type="button" data-attend="no" aria-pressed="false">
+                <strong>No podré ir</strong><span>Lo siento mucho</span>
+              </button>
+            </div>
+            <div class="step-btns">
+              <button class="btn btn-solid" type="button" id="rsvpNext0" data-go="1" hidden>Continuar</button>
+            </div>
+          </div>
+
+          <!-- Paso 2: nombre y personas -->
+          <div class="rsvp-step" id="step1">
+            <div class="field">
+              <label class="field-label" for="rsvpName">Nombre o familia</label>
+              <input class="field-input" type="text" id="rsvpName" placeholder="Tu nombre o el de tu familia" autocomplete="name">
+              <label class="anon"><input type="checkbox" id="rsvpAnon"> <span>Prefiero ser anónimo(a)</span></label>
+            </div>
+            <div class="field" id="guestGroup">
+              <span class="field-label" id="guestLabel">¿Cuántos serán?</span>
+              <div class="counter" role="group" aria-labelledby="guestLabel">
+                <button class="counter-btn" type="button" data-guests="-1" aria-label="Una persona menos">−</button>
+                <span class="counter-num" id="guestNum" aria-live="polite">1</span>
+                <span class="counter-label">personas</span>
+                <button class="counter-btn" type="button" data-guests="1" aria-label="Una persona más">+</button>
+              </div>
+            </div>
+            <div class="step-btns">
+              <button class="btn-back" type="button" data-go="0">Atrás</button>
+              <button class="btn btn-solid" type="button" data-go="2">Revisar</button>
+            </div>
+          </div>
+
+          <!-- Paso 3: resumen -->
+          <div class="rsvp-step" id="step2">
+            <dl class="summary" id="rsvpSummary"></dl>
+            <button class="btn btn-gold" type="button" id="rsvpSubmit">Confirmar asistencia</button>
+            <div class="step-btns">
+              <button class="btn-back" type="button" data-go="1">Editar</button>
+            </div>
+          </div>
+
+          <div class="step-dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
+        </div>
+
+        <!-- Enviado -->
+        <div class="rsvp-done" id="rsvpSuccess" hidden>
+          <p class="rsvp-done-title">¡Gracias, <span id="rsvpSuccessName"></span>!</p>
+          <p class="rsvp-done-sub" id="rsvpSuccessSub"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DESPEDIDA (azul) ===== -->
+    <section class="sec sec-blue despedida" id="despedida">
+      <div class="picado picado-sep" id="sepDespedida" aria-hidden="true"></div>
+      <div class="cl-stars" id="starsDespedida" aria-hidden="true"></div>
+      <span class="moon" data-cl="luna" aria-hidden="true"></span>
+      <div class="sombrero cl-draw" data-cl="sombrero" aria-hidden="true"></div>
+      <blockquote class="verse verse-fiesta">
+        <p class="grito">¡Ay, ay, ay, ay!</p>
+        <div class="pentagrama cl-draw" data-cl="pentagrama" aria-hidden="true"></div>
+        <p>Canta y no llores,<br>porque cantando se alegran,<br>cielito lindo, los corazones.</p>
+      </blockquote>
+      <p class="farewell">¡Los esperamos!</p>
+      <p class="signature">Familia Hernández Ruiz</p>
+      <p class="promo">¿Quieres una invitación así para tu evento? <button class="promo-link" type="button" id="contactOpen">Contáctame</button></p>
+    </section>
+
+  </main>
+
+  <!-- ===== Modal: guardar en calendario ===== -->
+  <div class="modal" id="calModal" role="dialog" aria-modal="true" aria-labelledby="calTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      <p class="modal-title" id="calTitle">Guardar recordatorio</p>
+      <p class="modal-sub">Se añadirá un recordatorio 7 días antes del evento para que no te pierdas este gran día.</p>
+      <dl class="modal-devices">
+        <div><dt>Android</dt><dd>Se abrirá Google Calendar para que guardes el evento con un solo toque.</dd></div>
+        <div><dt>iPhone</dt><dd>Se descargará un archivo de calendario. Solo ábrelo y confirma para agregarlo.</dd></div>
+      </dl>
+      <button class="btn btn-solid" type="button" id="calConfirm">Agregar al calendario</button>
+    </div>
+  </div>
+
+  <!-- ===== Modal: contacto (promoción de Siempre Invitados) ===== -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      <p class="modal-title" id="contactTitle">Crea invitaciones para tu evento</p>
+      <p class="modal-sub">Diseños únicos y personalizados para que tu celebración sea inolvidable. Escríbenos y cuéntanos sobre tu evento.</p>
+      <a class="btn btn-whatsapp" href="https://wa.me/5215658936778?text=Hola%2C%20me%20ayudas%20a%20crear%20una%20invitaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Música: las trompetas del inicio quedan fijas arriba, una en cada
+       esquina. Sonando, tocan sin parar (se mueven y salen notitas); tocar
+       cualquiera pausa la música y se quedan quietas, sin notas; otra vez, y
+       vuelven a tocar. Si el invitado no tocó el aviso del inicio, también
+       están, quietas: tocarlas activa la música. Al bajar el contenido se
+       vuelven transparentes (hasta 30%). La de la derecha es la misma trompeta
+       en espejo (ver script.js; MUSICA = null las quita). -->
+  <div class="tp-docks" id="tpDocks" hidden>
+    <button class="tp-dock tp-dock-l" id="musicBtn" type="button" aria-label="Pausar la música">
+      <span class="tp-dock-in" data-cl="trompetaMariachi"></span>
+    </button>
+    <button class="tp-dock tp-dock-r" type="button" tabindex="-1" aria-hidden="true">
+      <span class="tp-dock-in" data-cl="trompetaMariachi"></span>
+    </button>
+      <span class="tp-note tp-note-l n1" style="--d:0s"><svg viewBox="0 0 16 24" aria-hidden="true"><ellipse cx="6" cy="19" rx="4.6" ry="3.4" transform="rotate(-22 6 19)" fill="currentColor"/><path d="M10.2 18.2V3c.8 3.8 5.6 5 4.3 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="tp-note tp-note-l n2" style="--d:0.8s"><svg viewBox="0 0 27 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="5.6" cy="19.5" rx="4.4" ry="3.3" transform="rotate(-22 5.6 19.5)"/><ellipse cx="20" cy="17" rx="4.4" ry="3.3" transform="rotate(-22 20 17)"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M9.7 18.6V5.4M24.1 16.1V2.9" stroke-width="1.7"/><path d="M9.7 5.4 24.1 2.9" stroke-width="3.4"/></g></svg></span>
+      <span class="tp-note tp-note-l n3" style="--d:1.6s"><svg viewBox="0 0 12 24" aria-hidden="true"><ellipse cx="5.6" cy="19" rx="4.6" ry="3.4" transform="rotate(-22 5.6 19)" fill="currentColor"/><path d="M9.8 18.2V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <span class="tp-note tp-note-r n1" style="--d:0.4s"><svg viewBox="0 0 27 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="5.6" cy="19.5" rx="4.4" ry="3.3" transform="rotate(-22 5.6 19.5)"/><ellipse cx="20" cy="17" rx="4.4" ry="3.3" transform="rotate(-22 20 17)"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M9.7 18.6V5.4M24.1 16.1V2.9" stroke-width="1.7"/><path d="M9.7 5.4 24.1 2.9" stroke-width="3.4"/></g></svg></span>
+      <span class="tp-note tp-note-r n2" style="--d:1.2s"><svg viewBox="0 0 12 24" aria-hidden="true"><ellipse cx="5.6" cy="19" rx="4.6" ry="3.4" transform="rotate(-22 5.6 19)" fill="currentColor"/><path d="M9.8 18.2V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <span class="tp-note tp-note-r n3" style="--d:2s"><svg viewBox="0 0 16 24" aria-hidden="true"><ellipse cx="6" cy="19" rx="4.6" ry="3.4" transform="rotate(-22 6 19)" fill="currentColor"/><path d="M10.2 18.2V3c.8 3.8 5.6 5 4.3 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+
+  <!-- Botón flotante: confirmar sin tener que bajar hasta el final -->
+  <a class="float-btn" id="floatBtn" href="#rsvp">Confirmar asistencia</a>
+
+  <script src="../shared/vendor/gsap.min.js" defer></script>
+  <script src="../shared/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../shared/cielito.js" defer></script>
+  <script src="invitacion.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

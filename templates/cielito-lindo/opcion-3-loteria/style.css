@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Opción 3 · El Sol y La Estrella
+   Cada niño es una carta de lotería: El Sol (bautizo, blanco y dorado) y
+   La Estrella (presentación, azul rey). La fiesta es la carta El Músico.
+   El cielo de la portada se parte en diagonal con una costura dorada.
+   ========================================================================== */
+
+:root {
+  --ink: var(--cl-azul-tinta);
+  --gold: var(--cl-dorado);
+  --gold-soft: var(--cl-dorado-claro);
+  --gold-text: var(--cl-dorado-texto);
+  --day: #FFF8E8;
+  --display: "Gloock", "Bodoni 72", Georgia, serif;
+  --sans: "Figtree", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.6;
+  overflow-x: hidden;
+}
+.sec { position: relative; padding: 12svh 24px; text-align: center; }
+
+/* ---------- Cartas de lotería ---------- */
+.carta {
+  position: relative; z-index: 1;
+  aspect-ratio: 5 / 8; width: 100%;
+  background: #fff; border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(201, 164, 76, .7), 0 16px 34px rgba(15, 33, 99, .26);
+  --pad: 7px; --strip: 30px;
+}
+.carta::after {   /* marco interior dorado */
+  content: ""; position: absolute; inset: calc(var(--pad) - 3px);
+  border: 1px solid var(--gold); border-radius: 5px; pointer-events: none;
+}
+.carta-art {
+  position: absolute; inset: var(--pad) var(--pad) calc(var(--pad) + var(--strip));
+  display: grid; place-items: center; overflow: hidden; border-radius: 3px;
+}
+.carta-art > span { width: 72%; }
+.carta-num {
+  position: absolute; z-index: 2; top: calc(var(--pad) + 4px); left: calc(var(--pad) + 7px);
+  font-family: var(--display); font-size: 1.1rem; line-height: 1;
+}
+.carta-name {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); height: var(--strip);
+  margin: 0; display: grid; place-items: center;
+  font-family: var(--display); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink);
+}
+
+.carta-sol .carta-art {
+  background: radial-gradient(circle at 50% 46%, #FFFFFF 0 20%, #FCEFC9 60%, #F3DC9F 100%);
+  color: #B08A33;
+}
+.carta-sol .carta-num { color: var(--gold-text); }
+.carta-estrella .carta-art {
+  background: radial-gradient(circle at 50% 46%, #3A5BC4 0 10%, var(--cl-azul-rey) 55%, var(--cl-azul-noche) 100%);
+  color: var(--gold-soft);
+}
+.carta-estrella .carta-num, .carta-musico .carta-num { color: #fff; }
+.carta-musico .carta-art {
+  background: linear-gradient(180deg, var(--cl-azul-noche), var(--cl-azul-rey) 70%, #6A7FCB);
+  color: var(--gold-soft);
+}
+.carta-musico .carta-art > span { width: 54%; }
+
+.carta-lg { --pad: 10px; --strip: 42px; }
+.carta-lg .carta-num { font-size: 1.5rem; }
+.carta-lg .carta-name { font-size: 1.05rem; }
+
+/* ---------- Portada ---------- */
+.sec-portada {
+  min-height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-block: 8svh 9svh;
+  background: radial-gradient(80% 40% at 50% 0%, #FFF3D2, #fff 70%);
+}
+.portada-sky {   /* noche azul rey separada por una costura dorada */
+  position: absolute; inset: 0;
+  background: var(--gold);
+  clip-path: polygon(0 60%, 100% 44%, 100% 100%, 0 100%);
+}
+.portada-sky::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--cl-azul-rey), var(--cl-azul-noche));
+  clip-path: polygon(0 calc(60% + 3px), 100% calc(44% + 3px), 100% 100%, 0 100%);
+}
+.portada-sky .cl-stars { top: 45%; }
+.sec-portada > :not(.portada-sky) { position: relative; z-index: 1; }
+
+.kicker { margin: 0 0 30px; font-style: italic; font-size: 1.05rem; color: var(--gold-text); }
+.deal { display: flex; justify-content: center; margin-bottom: 40px; }
+.deal .carta { width: min(42vw, 176px); }
+.deal-1 { transform: translateX(10px) rotate(-7deg); }
+.deal-2 { transform: translate(-10px, 16px) rotate(6deg); }
+.names {
+  margin: 0; color: #fff;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.5rem, 11.5vw, 3.6rem); line-height: 1.02;
+}
+.names span { display: block; font-family: var(--sans); font-style: italic; font-weight: 300; font-size: .45em; color: var(--gold-soft); margin: 4px 0; }
+.portada-sub { margin: 18px 0 2px; color: #fff; }
+.portada-date { margin: 0; color: var(--gold-soft); font-style: italic; }
+
+/* ---------- Dedicatoria ---------- */
+.verse {
+  margin: 0 auto 32px;
+  font-family: var(--display); font-size: clamp(1.4rem, 6vw, 1.75rem); line-height: 1.38;
+}
+.verse p { margin: 0; }
+.body { max-width: 32ch; margin: 28px auto 0; }
+.parents { margin: 20px 0 0; font-family: var(--display); font-size: 1.15rem; }
+
+/* ---------- Secciones con carta ---------- */
+.card-stage { position: relative; width: min(240px, 62vw); margin: 0 auto 40px; }
+.sec-title { margin: 0 0 24px; font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 8vw, 2.3rem); line-height: 1.12; }
+.facts { display: grid; gap: 14px; margin: 0 0 28px; }
+.facts div { display: grid; gap: 1px; }
+.facts dt { font-style: italic; color: var(--gold-text); }
+.facts dd { margin: 0; font-weight: 400; }
+
+.sec-dia { background: linear-gradient(180deg, #fff, var(--day)); }
+
+.seam {
+  height: 80px;
+  background: linear-gradient(174deg, var(--day) 0 calc(50% - 1.5px), var(--gold) calc(50% - 1.5px) calc(50% + 1.5px), var(--cl-azul-noche) calc(50% + 1.5px));
+}
+
+.sec-noche { background: linear-gradient(180deg, var(--cl-azul-noche), var(--cl-azul-rey)); color: #fff; overflow: hidden; }
+.sec-fiesta { background: linear-gradient(180deg, var(--cl-azul-rey), var(--cl-azul-noche)); color: #fff; }
+.sec-noche .facts dt, .sec-fiesta .facts dt { color: var(--gold-soft); }
+.sec-noche > :not(.cl-stars) { position: relative; z-index: 1; }
+
+/* Ventanas para que los instrumentos se asomen por detrás de la carta */
+.peek-top { left: 12%; top: -100px; width: 48px; height: 122px; z-index: 0; color: var(--gold); }
+.peek-side { left: calc(100% - 34px); top: 26%; width: 124px; height: 54px; z-index: 0; color: var(--gold-soft); }
+
+.countdown { display: flex; justify-content: center; gap: 22px; margin: 6px 0 32px; }
+.countdown div { display: grid; }
+.countdown span { font-family: var(--display); font-size: 2.1rem; line-height: 1; color: var(--gold-soft); font-variant-numeric: lining-nums tabular-nums; }
+.countdown small { font-size: .78rem; opacity: .75; margin-top: 6px; }
+
+/* Botones */
+.btn {
+  display: inline-block; padding: 12px 28px; border-radius: 6px;
+  font: 400 .95rem var(--sans); letter-spacing: .03em; text-decoration: none;
+  transition: background-color .25s, color .25s;
+}
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn-ink { color: var(--ink); border: 1px solid var(--ink); }
+.btn-ink:hover { background: var(--ink); color: #fff; }
+.btn-gold-line { color: var(--gold-soft); border: 1px solid var(--gold); }
+.btn-gold-line:hover { background: var(--gold); color: var(--cl-azul-noche); }
+.btn-solid { background: var(--cl-azul-rey); color: #fff; border: 1px solid var(--cl-azul-rey); }
+.btn-solid:hover { background: var(--cl-azul-noche); }
+.body + .btn { margin-top: 24px; }
+
+/* ---------- Cierre ---------- */
+.sec-cierre .cl-botonadura { width: 180px; margin: 0 auto 30px; }
+.sec-cierre .verse { color: var(--cl-azul-rey); }
+.signature { margin: 30px 0 0; font-family: var(--display); font-size: 1.1rem; }
+.credit { margin: 9svh 0 0; font-size: .75rem; letter-spacing: .06em; opacity: .5; }

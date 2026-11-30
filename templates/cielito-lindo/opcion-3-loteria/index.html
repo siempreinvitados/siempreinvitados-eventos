@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>El Sol y La Estrella (opción 3)</title>
+  <meta name="description" content="Plantilla Cielito Lindo, opción 3: cartas de lotería. Bautizo y presentación con datos de ejemplo.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/cielito.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+
+    <!-- ===== Portada: se reparten las dos cartas ===== -->
+    <section class="sec sec-portada">
+      <div class="portada-sky" aria-hidden="true">
+        <div class="cl-stars" id="starsPortada"></div>
+      </div>
+
+      <p class="kicker">Dos cartas del mismo cielo</p>
+
+      <div class="deal">
+        <div class="carta carta-sol deal-1">
+          <span class="carta-num">1</span>
+          <div class="carta-art"><span data-cl="sol"></span></div>
+          <p class="carta-name">El Sol</p>
+        </div>
+        <div class="carta carta-estrella deal-2">
+          <span class="carta-num">2</span>
+          <div class="carta-art"><span data-cl="estrella"></span></div>
+          <p class="carta-name">La Estrella</p>
+        </div>
+      </div>
+
+      <h1 class="names">Mateo <span>y</span> Valentina</h1>
+      <p class="portada-sub">Su bautizo y su presentación</p>
+      <p class="portada-date">Sábado 13 de marzo de 2027</p>
+    </section>
+
+    <!-- ===== Dedicatoria ===== -->
+    <section class="sec sec-dedicatoria">
+      <blockquote class="verse">
+        <p>Del cielo, cielito lindo,<br>vienen bajando<br>dos angelitos, cielito lindo,<br>que Dios ha mandado.</p>
+      </blockquote>
+      <div class="cl-divider"><span data-cl="mono"></span></div>
+      <p class="body">Con el corazón lleno, queremos que nos acompañes a dar gracias por la vida de nuestros hijos.</p>
+      <p class="parents">Carlos Hernández y Lucía Ruiz</p>
+    </section>
+
+    <!-- ===== Bautizo: El Sol ===== -->
+    <section class="sec sec-dia">
+      <div class="card-stage">
+        <div class="cl-peek-window peek-top"><div class="cl-peek" data-from="bottom"><span data-cl="violin"></span></div></div>
+        <div class="carta carta-sol carta-lg">
+          <span class="carta-num">1</span>
+          <div class="carta-art"><span class="cl-draw" data-cl="sol"></span></div>
+          <p class="carta-name">El Sol</p>
+        </div>
+      </div>
+      <h2 class="sec-title">El bautizo de Mateo</h2>
+      <dl class="facts">
+        <div><dt>Misa</dt><dd>12:00 h</dd></div>
+        <div><dt>Parroquia de San José</dt><dd>Av. Juárez 120, Centro</dd></div>
+        <div><dt>Padrinos</dt><dd>Luis Morales y Ana Torres</dd></div>
+      </dl>
+      <a class="btn btn-ink" href="#" role="button">Ver ubicación</a>
+    </section>
+
+    <!-- Costura dorada entre el día y la noche -->
+    <div class="seam" aria-hidden="true"></div>
+
+    <!-- ===== Presentación: La Estrella ===== -->
+    <section class="sec sec-noche">
+      <div class="cl-stars" id="starsNight" aria-hidden="true"></div>
+      <div class="card-stage">
+        <div class="cl-peek-window peek-side"><div class="cl-peek" data-from="left"><span data-cl="trompeta"></span></div></div>
+        <div class="carta carta-estrella carta-lg">
+          <span class="carta-num">2</span>
+          <div class="carta-art"><span class="cl-draw" data-cl="estrella"></span></div>
+          <p class="carta-name">La Estrella</p>
+        </div>
+      </div>
+      <h2 class="sec-title">La presentación de Valentina</h2>
+      <dl class="facts">
+        <div><dt>Misa</dt><dd>13:00 h</dd></div>
+        <div><dt>Parroquia de San José</dt><dd>Av. Juárez 120, Centro</dd></div>
+        <div><dt>Padrinos</dt><dd>Jorge Díaz y Sofía Rivas</dd></div>
+      </dl>
+      <a class="btn btn-gold-line" href="#" role="button">Ver ubicación</a>
+    </section>
+
+    <div class="cl-talavera"></div>
+
+    <!-- ===== Fiesta: El Músico ===== -->
+    <section class="sec sec-fiesta">
+      <div class="card-stage">
+        <div class="carta carta-musico carta-lg">
+          <span class="carta-num">3</span>
+          <div class="carta-art"><span class="cl-draw" data-cl="guitarron"></span></div>
+          <p class="carta-name">El Músico</p>
+        </div>
+      </div>
+      <h2 class="sec-title">Y después, a celebrar</h2>
+      <dl class="facts">
+        <div><dt>Recepción</dt><dd>15:00 h</dd></div>
+        <div><dt>Jardín Los Arcos</dt><dd>Camino Real 45, San Pedro</dd></div>
+      </dl>
+      <div class="countdown" id="countdown" aria-label="Cuenta regresiva">
+        <div><span data-cd="d">00</span><small>días</small></div>
+        <div><span data-cd="h">00</span><small>horas</small></div>
+        <div><span data-cd="m">00</span><small>min</small></div>
+        <div><span data-cd="s">00</span><small>seg</small></div>
+      </div>
+      <a class="btn btn-gold-line" href="#" role="button">Ver ubicación</a>
+    </section>
+
+    <!-- ===== Cierre ===== -->
+    <section class="sec sec-cierre">
+      <div class="cl-botonadura"></div>
+      <blockquote class="verse">
+        <p>Ay, ay, ay, ay,<br>canta y no llores,<br>porque cantando se alegran,<br>cielito lindo, los corazones.</p>
+      </blockquote>
+      <p class="body">Nos encantará verte ahí. Por favor confírmanos antes del 1 de marzo.</p>
+      <a class="btn btn-solid" href="#" role="button">Confirmar asistencia</a>
+      <p class="signature">Con cariño,<br>familia Hernández Ruiz</p>
+      <p class="credit">Siempre Invitados</p>
+    </section>
+
+  </main>
+
+  <script src="../shared/vendor/gsap.min.js" defer></script>
+  <script src="../shared/cielito.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Retablo de ángeles (opción 2)</title>
+  <meta name="description" content="Plantilla Cielito Lindo, opción 2: retablo de ángeles músicos. Bautizo y presentación con datos de ejemplo.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Mulish:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/cielito.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-closed">
+
+  <!-- ===== Puertas del retablo: se abren al tocar ===== -->
+  <div class="doors" id="doors">
+    <div class="door door-l"><div class="door-panel"></div><div class="door-panel"></div></div>
+    <div class="door door-r"><div class="door-panel"></div><div class="door-panel"></div></div>
+    <button class="doors-open" id="doorsOpen" type="button">
+      <span class="doors-mono" data-cl="mono"></span>
+      <span class="doors-label">Abrir invitación</span>
+    </button>
+  </div>
+
+  <main>
+
+    <!-- ===== Portada ===== -->
+    <section class="sec sec-portada">
+      <div class="arch-wrap">
+        <div class="arch arch-portada">
+          <div class="arch-sky sky-both">
+            <div class="cl-stars" id="starsPortada"></div>
+            <span class="arch-moon" data-cl="luna"></span>
+            <span class="arch-cloud c1" data-cl="nube"></span>
+            <span class="arch-cloud c2" data-cl="nube"></span>
+          </div>
+          <div class="portada-angels">
+            <span class="angel-sit angel-sit-l" data-cl="angel" data-cl-arg="violin"></span>
+            <span class="angel-sit angel-sit-r" data-cl="angel" data-cl-arg="guitarra"></span>
+          </div>
+        </div>
+      </div>
+      <h1 class="names">Mateo <span class="amp">y</span> Valentina</h1>
+      <p class="portada-sub">Te invitamos a su bautizo y a su presentación</p>
+      <p class="portada-date">Sábado 13 de marzo de 2027</p>
+    </section>
+
+    <!-- ===== Dedicatoria ===== -->
+    <section class="sec sec-dedicatoria">
+      <blockquote class="verse">
+        <p>Del cielo, cielito lindo, vienen bajando dos angelitos, cielito lindo, que Dios ha mandado.</p>
+      </blockquote>
+      <div class="cl-divider"><span data-cl="mono"></span></div>
+      <p class="body">Con el corazón lleno, queremos que nos acompañes a dar gracias por la vida de nuestros hijos.</p>
+      <p class="parents">Carlos Hernández y Lucía Ruiz</p>
+    </section>
+
+    <!-- ===== Bautizo: arco con cielo de día ===== -->
+    <section class="sec sec-arch">
+      <div class="arch-wrap">
+        <div class="arch arch-day">
+          <div class="arch-sky sky-day">
+            <span class="arch-cloud c3" data-cl="nube"></span>
+            <span class="arch-cloud c4" data-cl="nube"></span>
+          </div>
+          <div class="arch-content">
+            <div class="dove cl-draw" data-cl="paloma"></div>
+            <h2 class="arch-title">El bautizo de Mateo</h2>
+            <dl class="facts">
+              <div><dt>Misa</dt><dd>12:00 h</dd></div>
+              <div><dt>Parroquia de San José</dt><dd>Av. Juárez 120, Centro</dd></div>
+              <div><dt>Padrinos</dt><dd>Luis Morales y Ana Torres</dd></div>
+            </dl>
+            <a class="btn btn-ink" href="#" role="button">Ver ubicación</a>
+          </div>
+        </div>
+        <!-- El angelito se asoma por detrás del arco -->
+        <div class="cl-peek-window peek-r"><div class="cl-peek" data-from="left"><span data-cl="angel" data-cl-arg="violin"></span></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Presentación: arco con cielo de noche ===== -->
+    <section class="sec sec-arch">
+      <div class="arch-wrap">
+        <div class="arch arch-night">
+          <div class="arch-sky sky-night">
+            <div class="cl-stars" id="starsNight"></div>
+            <span class="arch-moon" data-cl="luna"></span>
+          </div>
+          <div class="arch-content">
+            <h2 class="arch-title">La presentación de Valentina</h2>
+            <dl class="facts">
+              <div><dt>Misa</dt><dd>13:00 h</dd></div>
+              <div><dt>Parroquia de San José</dt><dd>Av. Juárez 120, Centro</dd></div>
+              <div><dt>Padrinos</dt><dd>Jorge Díaz y Sofía Rivas</dd></div>
+            </dl>
+            <a class="btn btn-gold-line" href="#" role="button">Ver ubicación</a>
+          </div>
+          <div class="cl-talavera arch-ledge"></div>
+        </div>
+        <div class="cl-peek-window peek-l"><div class="cl-peek" data-from="right"><span data-cl="angel" data-cl-arg="guitarron"></span></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Fiesta: tres nichos con el mariachi de ángeles ===== -->
+    <section class="sec sec-fiesta">
+      <div class="niches" aria-hidden="true">
+        <div class="niche"><span class="angel-play" data-cl="angel" data-cl-arg="trompeta"></span></div>
+        <div class="niche niche-tall"><span class="angel-play" data-cl="angel" data-cl-arg="guitarron"></span></div>
+        <div class="niche"><span class="angel-play" data-cl="angel" data-cl-arg="violin"></span></div>
+      </div>
+      <h2 class="sec-title">Y después, a celebrar</h2>
+      <dl class="facts">
+        <div><dt>Recepción</dt><dd>15:00 h</dd></div>
+        <div><dt>Jardín Los Arcos</dt><dd>Camino Real 45, San Pedro</dd></div>
+      </dl>
+      <div class="countdown" id="countdown" aria-label="Cuenta regresiva">
+        <div><span data-cd="d">00</span><small>días</small></div>
+        <div><span data-cd="h">00</span><small>horas</small></div>
+        <div><span data-cd="m">00</span><small>min</small></div>
+        <div><span data-cd="s">00</span><small>seg</small></div>
+      </div>
+      <a class="btn btn-ink" href="#" role="button">Ver ubicación</a>
+    </section>
+
+    <!-- ===== Cierre ===== -->
+    <section class="sec sec-cierre">
+      <div class="cl-botonadura"></div>
+      <blockquote class="verse verse-cierre">
+        <p>Ay, ay, ay, ay, canta y no llores, porque cantando se alegran, cielito lindo, los corazones.</p>
+      </blockquote>
+      <p class="body">Nos encantará verte ahí. Por favor confírmanos antes del 1 de marzo.</p>
+      <a class="btn btn-solid" href="#" role="button">Confirmar asistencia</a>
+      <p class="signature">Con cariño, familia Hernández Ruiz</p>
+      <p class="credit">Siempre Invitados</p>
+    </section>
+
+  </main>
+
+  <script src="../shared/vendor/gsap.min.js" defer></script>
+  <script src="../shared/cielito.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

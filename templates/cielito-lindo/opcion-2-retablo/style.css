@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Opción 2 · Retablo de ángeles
+   La invitación es un retablo barroco blanco y dorado. Cada ceremonia es un
+   arco que deja ver su cielo (día para el bautizo, noche azul rey para la
+   presentación). Unos angelitos músicos se asoman por detrás de los arcos.
+   ========================================================================== */
+
+:root {
+  --ink: var(--cl-azul-tinta);
+  --gold: var(--cl-dorado);
+  --gold-soft: var(--cl-dorado-claro);
+  --gold-text: var(--cl-dorado-texto);
+  --paper: #FFFFFF;
+  --display: "Fraunces", Georgia, serif;
+  --sans: "Mulish", system-ui, sans-serif;
+  --w: min(330px, calc(100vw - 96px));   /* ancho de los arcos */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(80% 40% at 50% 0%, rgba(230, 206, 138, .18), transparent 70%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.6;
+  overflow-x: hidden;
+}
+body.is-closed { overflow: hidden; height: 100svh; }
+
+.sec { padding: 12svh 24px; text-align: center; }
+
+/* ---------- Puertas del retablo ---------- */
+.doors { position: fixed; inset: 0; z-index: 50; perspective: 1600px; }
+.door {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  display: grid; grid-template-rows: 1fr 1fr; gap: 14px; padding: 18px 12px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 76, .35);
+  backface-visibility: hidden;
+}
+.door-l { left: 0; transform-origin: left center; padding-right: 7px; }
+.door-r { right: 0; transform-origin: right center; padding-left: 7px; }
+.door-panel {
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--gold);
+  background:
+    radial-gradient(circle at 50% 50%, transparent 22px, rgba(201, 164, 76, .9) 23px, transparent 24px),
+    radial-gradient(circle at 50% 50%, var(--gold-soft) 0 4px, transparent 5px);
+}
+.door-panel:first-child { border-radius: 999px 999px 4px 4px / 120px 120px 4px 4px; }
+.doors-open {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 10px;
+  padding: 22px 26px; border: 0; border-radius: 18px;
+  background: var(--paper); color: var(--ink); cursor: pointer;
+  font: 400 1rem var(--sans); letter-spacing: .03em;
+  box-shadow: 0 0 0 1px var(--gold), 0 10px 40px rgba(30, 47, 110, .12);
+}
+.doors-open:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.doors-mono { width: 74px; color: var(--gold); }
+
+/* ---------- Arcos ---------- */
+.arch-wrap { position: relative; width: var(--w); margin: 0 auto; }
+.arch {
+  position: relative; z-index: 1; overflow: hidden;
+  width: var(--w);
+  border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 6px 6px;
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 0 0 7px var(--paper),
+    0 0 0 8px var(--gold),
+    0 18px 50px rgba(30, 47, 110, .14);
+}
+.arch-sky { position: absolute; inset: 0; }
+.arch-content { position: relative; z-index: 1; padding: calc(var(--w) * .28) 26px 40px; }
+.arch-cloud { position: absolute; color: rgba(201, 164, 76, .5); }
+.arch-moon { position: absolute; width: 34px; color: #F5EAC4; filter: drop-shadow(0 0 10px rgba(245, 234, 196, .6)); }
+
+.sky-both {
+  background:
+    radial-gradient(70% 30% at 50% 100%, rgba(255, 240, 200, .9), transparent 70%),
+    linear-gradient(180deg, var(--cl-azul-noche) 0%, var(--cl-azul-rey) 30%, #8E9FD8 55%, #F4F1FA 78%, #FFFFFF 100%);
+}
+.sky-both .cl-stars { bottom: 55%; }
+.sky-both .arch-moon { top: 14%; right: 26%; }
+.sky-day {
+  background:
+    radial-gradient(90% 40% at 50% 0%, rgba(255, 239, 196, .95), transparent 70%),
+    linear-gradient(180deg, #FFF9EA 0%, #FFFFFF 50%, #EEF3FC 100%);
+}
+.sky-night {
+  background:
+    radial-gradient(90% 40% at 50% 100%, rgba(54, 92, 210, .6), transparent 70%),
+    linear-gradient(180deg, var(--cl-azul-noche) 0%, var(--cl-azul-rey) 100%);
+}
+.sky-night .arch-moon { top: 9%; left: 50%; margin-left: -17px; }
+
+/* Portada */
+.arch-portada { height: min(64svh, 470px); }
+.c1 { width: 120px; left: -26px; bottom: 26%; }
+.c2 { width: 150px; right: -40px; bottom: 16%; }
+.portada-angels { position: absolute; inset: auto 0 10px; display: flex; justify-content: center; gap: 4px; }
+.angel-sit { width: 92px; color: var(--gold); }
+.angel-sit-r { transform: scaleX(-1); }
+
+.names {
+  margin: 38px 0 0;
+  font-family: var(--display); font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  font-size: clamp(2.7rem, 12vw, 4rem); line-height: 1;
+}
+.amp { display: block; font-style: italic; font-size: .5em; color: var(--gold); margin: 6px 0; }
+.portada-sub { margin: 20px auto 4px; max-width: 26ch; }
+.portada-date { margin: 0; font-family: var(--display); font-style: italic; font-size: 1.2rem; color: var(--gold-text); }
+
+/* Dedicatoria */
+.verse {
+  max-width: 22ch; margin: 0 auto 32px;
+  font-family: var(--display); font-style: italic; font-weight: 300;
+  font-variation-settings: "SOFT" 100, "opsz" 72;
+  font-size: clamp(1.45rem, 6.2vw, 1.85rem); line-height: 1.4;
+}
+.verse p { margin: 0; }
+.body { max-width: 32ch; margin: 28px auto 0; }
+.parents { margin: 20px 0 0; font-family: var(--display); font-size: 1.15rem; }
+
+/* Ceremonias */
+.sec-arch { padding-block: 9svh; }
+.c3 { width: 110px; left: -30px; top: 40%; }
+.c4 { width: 130px; right: -44px; top: 62%; }
+.dove { width: 92px; margin: 0 auto 16px; color: var(--gold); }
+.arch-title, .sec-title {
+  margin: 0 0 24px;
+  font-family: var(--display); font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 72;
+  font-size: clamp(1.75rem, 8vw, 2.2rem); line-height: 1.12;
+}
+.facts { display: grid; gap: 14px; margin: 0 0 28px; }
+.facts div { display: grid; gap: 1px; }
+.facts dt { font-family: var(--display); font-style: italic; color: var(--gold-text); }
+.facts dd { margin: 0; font-weight: 400; }
+
+.arch-night { color: #fff; }
+.arch-night .arch-content { padding-top: calc(var(--w) * .34); padding-bottom: 64px; }
+.arch-night .facts dt { color: var(--gold-soft); }
+.arch-ledge { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; }
+
+/* Ventanas para que los angelitos se asomen por detrás del arco */
+.cl-peek-window.peek-r { left: calc(100% - 44px); top: 18%; width: 104px; height: 120px; z-index: 0; }
+.cl-peek-window.peek-l { right: calc(100% - 44px); top: 30%; width: 104px; height: 120px; z-index: 0; }
+.cl-peek-window .cl-peek { color: var(--gold); }
+.peek-l .cl-peek > span { transform: scaleX(-1); }
+
+/* Botones */
+.btn {
+  display: inline-block; padding: 12px 28px; border-radius: 999px;
+  font: 400 .95rem var(--sans); letter-spacing: .03em; text-decoration: none;
+  transition: background-color .25s, color .25s;
+}
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn-ink { color: var(--ink); border: 1px solid var(--ink); background: rgba(255, 255, 255, .6); }
+.btn-ink:hover { background: var(--ink); color: #fff; }
+.btn-gold-line { color: var(--gold-soft); border: 1px solid var(--gold); }
+.btn-gold-line:hover { background: var(--gold); color: var(--cl-azul-noche); }
+.btn-solid { background: var(--cl-azul-rey); color: #fff; border: 1px solid var(--cl-azul-rey); }
+.btn-solid:hover { background: var(--cl-azul-noche); }
+.body + .btn { margin-top: 24px; }
+
+/* ---------- Fiesta: tres nichos ---------- */
+.niches { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin-bottom: 40px; }
+.niche {
+  position: relative; overflow: hidden;
+  width: 88px; height: 124px;
+  border-radius: 44px 44px 4px 4px;
+  background:
+    radial-gradient(80% 40% at 50% 100%, rgba(233, 194, 115, .55), transparent 70%),
+    linear-gradient(180deg, var(--cl-azul-rey), #5C74C8);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px var(--paper), 0 0 0 6px var(--gold);
+}
+.niche-tall { width: 104px; height: 152px; border-radius: 52px 52px 4px 4px; }
+.angel-play {
+  position: absolute; left: 50%; bottom: -4px; width: 86%;
+  transform: translateX(-50%); color: var(--gold-soft);
+  --cl-angel-fill: rgba(255, 255, 255, .08);
+  animation: sway 3.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.niche:nth-child(2) .angel-play { animation-delay: -1.2s; }
+.niche:nth-child(3) .angel-play { animation-delay: -2.1s; }
+@keyframes sway { 0%, 100% { transform: translateX(-50%) rotate(-2.5deg); } 50% { transform: translateX(-50%) rotate(2.5deg); } }
+
+.countdown { display: flex; justify-content: center; gap: 22px; margin: 6px 0 32px; }
+.countdown div { display: grid; }
+.countdown span { font-family: var(--display); font-size: 2.1rem; line-height: 1; color: var(--cl-azul-rey); font-variant-numeric: lining-nums tabular-nums; }
+.countdown small { font-size: .78rem; color: var(--gold-text); margin-top: 6px; }
+
+/* ---------- Cierre ---------- */
+.sec-cierre { padding-bottom: 6svh; }
+.sec-cierre .cl-botonadura { width: 180px; margin: 0 auto 30px; }
+.verse-cierre { color: var(--cl-azul-rey); }
+.signature { margin: 30px auto 0; max-width: 20ch; font-family: var(--display); font-style: italic; font-size: 1.1rem; }
+.credit { margin: 9svh 0 0; font-size: .75rem; letter-spacing: .06em; opacity: .5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .angel-play { animation: none; }
+}
