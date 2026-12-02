@@ -297,10 +297,10 @@ function renderSearchResults() {
                 <div class="result-info">
                     <div class="picker-label">${escapeHtml(inv.label)}</div>
                     <div class="result-date">${formatEventDate(inv.eventDate)}</div>
-                </div>
-                ${noLogin
+                    ${noLogin
                 ? '<span class="badge-warn">Sin login configurado</span>'
                 : '<span class="badge-ok">Panel disponible</span>'}
+                </div>
             </a>
         `;
     }).join('');
@@ -400,19 +400,16 @@ function renderLogin(descriptor, branding) {
    VISTA: DASHBOARD
    ══════════════════════════════════════════════════════════════ */
 const STAT_DEFS = [
-    { key: 'visitas', label: 'Visitas', icon: '👀' },
-    { key: 'confirmados', label: 'Confirmados', icon: '✅' },
-    { key: 'noConfirmados', label: 'No Confirmados', icon: '🙁' },
+    { key: 'visitas', label: 'Visitas', tone: 'brand' },
+    { key: 'confirmados', label: 'Confirmados', tone: 'ok' },
+    { key: 'noConfirmados', label: 'No confirmados', tone: 'no' },
 ];
 
 function renderStatsSkeleton() {
     document.getElementById('statsGrid').innerHTML = STAT_DEFS.map(s => `
-        <div class="stat-card">
-            <div class="stat-icon">${s.icon}</div>
-            <div class="stat-body">
-                <div class="stat-label">${s.label}</div>
-                <div class="stat-value"><span class="skeleton">&nbsp;</span></div>
-            </div>
+        <div class="stat-card" data-tone="${s.tone}">
+            <div class="stat-label">${s.label}</div>
+            <div class="stat-value"><span class="skeleton">&nbsp;</span></div>
         </div>
     `).join('');
 }
@@ -422,12 +419,9 @@ function renderStats(data) {
         const field = data[s.key];
         const display = field.available ? field.value : 'No disponible';
         return `
-            <div class="stat-card${field.available ? '' : ' stat-unavailable'}">
-                <div class="stat-icon">${s.icon}</div>
-                <div class="stat-body">
-                    <div class="stat-label">${s.label}</div>
-                    <div class="stat-value">${display}</div>
-                </div>
+            <div class="stat-card${field.available ? '' : ' stat-unavailable'}" data-tone="${s.tone}">
+                <div class="stat-label">${s.label}</div>
+                <div class="stat-value">${display}</div>
             </div>
         `;
     }).join('');
@@ -483,25 +477,35 @@ function renderTable() {
         return;
     }
 
-    const ladoTh = currentHasLado ? '<th>De parte de</th>' : '';
+    const ladoTh = currentHasLado ? '<th class="c-lado" scope="col">De parte de</th>' : '';
 
+    // roles explícitos: en el celular la tabla se dibuja como lista de filas
+    // (display: flex), y sin ellos el lector de pantalla perdería la estructura.
     wrap.innerHTML = `
-        <table class="guest-table">
+        <table class="guest-table" role="table">
             <thead>
-                <tr><th>Nombre</th><th>Personas</th><th>Fecha</th><th>Asiste</th>${ladoTh}</tr>
+                <tr role="row">
+                    <th class="c-nombre" scope="col">Nombre</th>
+                    <th class="c-personas" scope="col">Personas</th>
+                    <th class="c-fecha" scope="col">Fecha</th>
+                    <th class="c-asiste" scope="col">Respuesta</th>
+                    ${ladoTh}
+                </tr>
             </thead>
             <tbody>
                 ${rows.map(g => {
         const asiste = Number(g.asiste) === 1;
+        const personas = Number(g.personas ?? 0);
+        const lado = g.lado === 'novia' ? 'Novia' : g.lado === 'novio' ? 'Novio' : '';
         const ladoTd = currentHasLado
-            ? `<td data-label="De parte de">${escapeHtml(g.lado === 'novia' ? 'Novia' : g.lado === 'novio' ? 'Novio' : '—')}</td>`
+            ? `<td class="c-lado${lado ? '' : ' is-empty'}" role="cell">${lado || '—'}</td>`
             : '';
         return `
-                        <tr>
-                            <td data-label="Nombre">${escapeHtml(g.nombre || '')}</td>
-                            <td data-label="Personas">${escapeHtml(g.personas ?? 0)}</td>
-                            <td data-label="Fecha de confirmación">${escapeHtml(g.date || '')}</td>
-                            <td data-label="Asiste"><span class="badge ${asiste ? 'badge-yes' : 'badge-no'}">${asiste ? 'Sí' : 'No'}</span></td>
+                        <tr role="row">
+                            <td class="c-nombre" role="cell">${escapeHtml(g.nombre || '')}</td>
+                            <td class="c-personas" role="cell"><span class="n">${escapeHtml(personas)}</span><span class="u"> ${personas === 1 ? 'persona' : 'personas'}</span></td>
+                            <td class="c-fecha" role="cell">${escapeHtml(g.date || '')}</td>
+                            <td class="c-asiste" role="cell"><span class="badge ${asiste ? 'badge-yes' : 'badge-no'}">${asiste ? 'Asiste' : 'No asiste'}</span></td>
                             ${ladoTd}
                         </tr>
                     `;
