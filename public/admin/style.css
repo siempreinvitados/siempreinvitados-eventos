@@ -2,23 +2,38 @@
    TOKENS — todo color de marca pasa por estas variables. applyBranding()
    en app.js las reescribe por invitación; los valores de aquí son el
    default neutro que se ve en la pantalla de selección (sin id aún).
+
+   Diseño pensado primero para el celular (320 px en adelante): nada de
+   lo que se muestra puede quedar fuera de la pantalla, así que las
+   cuadrículas usan minmax(0, 1fr), el texto se parte donde haga falta y
+   los datos de cada invitado se leen en dos líneas, no en una tarjeta
+   por campo. De 720 px en adelante la lista pasa a ser tabla.
    ══════════════════════════════════════════════════════════════ */
 :root {
     --brand-primary: #6c63ff;
     --brand-primary-dark: #4f47cc;
     --brand-accent: #eceaff;
 
-    --bg: #f4f5fb;
+    --bg: #f5f5f9;
     --surface: #ffffff;
-    --text: #23232b;
-    --text-mute: #6b6b76;
-    --border: #e6e6ee;
+    --text: #1f1f28;
+    --text-mute: #62626f;
+    --border: #e3e3eb;
+    --chip: #eeeef5;
 
-    --radius-lg: 20px;
-    --radius-md: 14px;
+    --ok: #166a3a;
+    --ok-bg: #e3f7ea;
+    --ok-dot: #1f9d57;
+    --no: #b02f22;
+    --no-bg: #fdeceb;
+    --no-dot: #d24a3c;
+
+    --radius-lg: 16px;
+    --radius-md: 12px;
     --radius-sm: 10px;
-    --shadow: 0 8px 30px rgba(20, 20, 40, .1);
-    --shadow-sm: 0 2px 10px rgba(20, 20, 40, .06);
+    --shadow: 0 8px 30px rgba(20, 20, 40, .12);
+
+    --gutter: 16px;
 }
 
 * {
@@ -27,15 +42,23 @@
     box-sizing: border-box;
 }
 
-html, body {
-    overflow-x: hidden;
-}
-
 body {
     font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    background: linear-gradient(180deg, var(--bg), #eceef8 100%);
+    background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    line-height: 1.4;
+    -webkit-text-size-adjust: 100%;
+    /* Red de seguridad, no solución: clip no crea un contenedor de scroll
+       (a diferencia de hidden), así que el header sticky sigue funcionando.
+       Lo que se salga de la pantalla se corta, por eso el diseño no debe
+       depender de esto: se revisa con capturas a 320 px. */
+    overflow-x: clip;
+}
+
+::selection {
+    background: var(--brand-accent);
+    color: var(--text);
 }
 
 .hidden {
@@ -46,17 +69,29 @@ button, input {
     font-family: inherit;
 }
 
+:focus-visible {
+    outline: 2px solid var(--brand-primary-dark);
+    outline-offset: 2px;
+}
+
+::placeholder {
+    color: #6f6f7c;
+}
+
 /* ── Toast ── */
 .toast {
     position: fixed;
-    top: 20px;
+    top: max(16px, env(safe-area-inset-top));
     left: 50%;
     transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 2 * var(--gutter));
     background: #2b2b36;
     color: #fff;
-    padding: 12px 22px;
-    border-radius: 999px;
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
     font-size: 14px;
+    text-align: center;
     box-shadow: var(--shadow);
     z-index: 100;
 }
@@ -65,36 +100,40 @@ button, input {
 .picker-wrap {
     max-width: 640px;
     margin: 0 auto;
-    padding: 90px 24px;
+    padding: 56px var(--gutter) 40px;
     text-align: center;
 }
 
 .picker-wrap h1 {
-    font-size: 28px;
-    margin-bottom: 6px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-wrap: balance;
 }
 
 .picker-sub {
     color: var(--text-mute);
-    margin-bottom: 32px;
+    margin-bottom: 28px;
+    text-wrap: balance;
 }
 
 .search-box {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 #invitationSearch {
     width: 100%;
-    padding: 16px 20px;
+    min-height: 52px;
+    padding: 0 18px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
     font-size: 16px;
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
 }
 
 #invitationSearch:focus {
-    outline: 2px solid var(--brand-accent);
+    outline: 2px solid var(--brand-primary-dark);
+    outline-offset: 1px;
     border-color: var(--brand-primary);
 }
 
@@ -115,17 +154,21 @@ button, input {
     align-items: center;
     gap: 14px;
     background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 16px 20px;
-    box-shadow: var(--shadow-sm);
+    padding: 14px 16px;
     text-decoration: none;
     color: inherit;
-    transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.result-row:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
+.result-row:active {
+    background: var(--brand-accent);
+}
+
+@media (hover: hover) {
+    .result-row:hover {
+        border-color: var(--brand-primary);
+    }
 }
 
 .result-info {
@@ -136,13 +179,13 @@ button, input {
 .result-date {
     color: var(--text-mute);
     font-size: 13px;
-    margin-top: 2px;
+    margin: 2px 0 8px;
     text-transform: capitalize;
 }
 
 .picker-avatar {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -162,25 +205,27 @@ button, input {
 
 .picker-label {
     font-weight: 600;
-    margin-bottom: 5px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
 }
 
 .badge-ok,
 .badge-warn {
-    font-size: 11px;
-    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
     border-radius: 999px;
     display: inline-block;
 }
 
 .badge-ok {
-    background: #e3f7ea;
-    color: #1c8a4b;
+    background: var(--ok-bg);
+    color: var(--ok);
 }
 
 .badge-warn {
     background: #fdf1dd;
-    color: #a5710a;
+    color: #8a5d06;
 }
 
 /* ── Login ── */
@@ -189,14 +234,14 @@ button, input {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: var(--gutter);
 }
 
 .login-card {
     background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
-    padding: 36px 32px;
+    padding: 32px 22px 26px;
     max-width: 380px;
     width: 100%;
     text-align: center;
@@ -224,8 +269,11 @@ button, input {
 }
 
 .login-card h2 {
-    font-size: 20px;
+    font-size: 1.25rem;
+    line-height: 1.25;
     margin-bottom: 4px;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
 }
 
 .login-msg {
@@ -248,37 +296,39 @@ button, input {
 }
 
 .login-card input {
-    padding: 12px 14px;
+    min-height: 48px;
+    padding: 0 14px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
-    font-size: 15px;
+    font-size: 16px;
     width: 100%;
 }
 
 .login-card input:focus {
-    outline: 2px solid var(--brand-accent);
+    outline: 2px solid var(--brand-primary-dark);
+    outline-offset: 1px;
     border-color: var(--brand-primary);
 }
 
 .login-error {
-    color: #c0392b;
+    color: var(--no);
     font-size: 13px;
 }
 
 .btn-primary {
-    background: var(--brand-primary);
+    background: var(--brand-primary-dark);
     color: #fff;
     border: none;
-    padding: 12px;
+    min-height: 48px;
+    padding: 0 18px;
     border-radius: var(--radius-sm);
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: opacity .15s;
 }
 
-.btn-primary:hover {
-    opacity: .9;
+.btn-primary:active {
+    opacity: .85;
 }
 
 .btn-primary:disabled {
@@ -295,16 +345,18 @@ button, input {
     text-decoration: none;
 }
 
-.btn-secondary:hover,
-.btn-link:hover {
-    color: var(--brand-primary);
+@media (hover: hover) {
+    .btn-secondary:hover,
+    .btn-link:hover {
+        color: var(--brand-primary-dark);
+    }
 }
 
 .login-actions {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     margin-top: 18px;
 }
 
@@ -313,19 +365,17 @@ button, input {
     margin-top: 0;
 }
 
-/* ── Dashboard header ── */
+/* ── Dashboard: encabezado ──
+   En el celular son dos filas (quién es + tres botones en una sola línea) y
+   NO es sticky: una barra fija de 3 filas se comía media pantalla. Desde
+   720 px pasa a una sola fila fija arriba. */
 .dash-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 16px 28px;
+    display: grid;
+    gap: 12px;
+    padding: 12px max(var(--gutter), env(safe-area-inset-right)) 12px max(var(--gutter), env(safe-area-inset-left));
+    padding-top: max(12px, env(safe-area-inset-top));
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    flex-wrap: wrap;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    border-bottom: 1px solid var(--border);
 }
 
 .dash-id {
@@ -336,8 +386,8 @@ button, input {
 }
 
 .dash-logo {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: var(--brand-primary);
     color: #fff;
@@ -356,90 +406,128 @@ button, input {
 }
 
 #dashTitle {
-    font-size: 17px;
+    font-size: 1rem;
+    line-height: 1.25;
     font-weight: 700;
-    overflow-wrap: break-word;
     min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
 .dash-actions {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dash-actions > * {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .btn-ghost {
-    padding: 9px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
-    background: #fff;
-    font-size: 13px;
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
     color: var(--text);
     text-decoration: none;
+    text-align: center;
     cursor: pointer;
+    white-space: nowrap;
 }
 
-.btn-ghost:hover {
-    border-color: var(--brand-primary);
-    color: var(--brand-primary-dark);
+.btn-ghost:active {
+    background: var(--brand-accent);
 }
 
-/* ── Dashboard body ── */
+@media (hover: hover) {
+    .btn-ghost:hover {
+        border-color: var(--brand-primary);
+        color: var(--brand-primary-dark);
+    }
+}
+
+/* Texto corto en el celular, completo cuando hay lugar */
+.only-lg {
+    display: none;
+}
+
+@media (min-width: 560px) {
+    .only-lg {
+        display: inline;
+    }
+
+    .only-sm {
+        display: none;
+    }
+}
+
+/* ── Dashboard: cuerpo ── */
 .dash-body {
-    max-width: 1100px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 28px 24px 64px;
+    padding: var(--gutter) max(var(--gutter), env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
 }
 
+/* Resumen: una sola franja con tres cifras (no tres tarjetas) */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--gutter);
 }
 
 .stat-card {
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.stat-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--brand-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    flex-shrink: 0;
-}
-
-.stat-body {
     min-width: 0;
+    padding: 12px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    text-align: center;
+}
+
+.stat-card + .stat-card {
+    border-left: 1px solid var(--border);
 }
 
 .stat-label {
     color: var(--text-mute);
-    font-size: 13px;
-    margin-bottom: 2px;
+    font-size: 12px;
+    line-height: 1.25;
+    text-wrap: balance;
 }
 
 .stat-value {
-    font-size: 26px;
+    font-size: clamp(1.375rem, 7vw, 1.75rem);
+    line-height: 1.1;
     font-weight: 700;
     color: var(--brand-primary-dark);
-    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.stat-card[data-tone="ok"] .stat-value {
+    color: var(--ok);
+}
+
+.stat-card[data-tone="no"] .stat-value {
+    color: var(--no);
 }
 
 .stat-unavailable .stat-value {
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.3;
     color: var(--text-mute);
     font-weight: 500;
 }
@@ -447,7 +535,7 @@ button, input {
 .skeleton {
     display: inline-block;
     width: 60%;
-    height: 26px;
+    height: 1.4rem;
     border-radius: 6px;
     background: linear-gradient(90deg, #eceef4 25%, #f8f9fc 37%, #eceef4 63%);
     background-size: 400% 100%;
@@ -464,87 +552,161 @@ button, input {
     }
 }
 
-/* ── Table section ── */
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+}
+
+/* ── Lista de invitados ── */
 .table-section {
     background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    padding: 20px;
+    padding: 14px;
 }
 
 .table-toolbar {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 16px;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 6px;
 }
 
 #searchInput {
-    flex: 1;
-    min-width: 180px;
-    padding: 10px 14px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
-    font-size: 14px;
+    font-size: 16px;
+    background: var(--surface);
 }
 
 #searchInput:focus {
-    outline: 2px solid var(--brand-accent);
+    outline: 2px solid var(--brand-primary-dark);
+    outline-offset: 1px;
     border-color: var(--brand-primary);
 }
 
+/* Filtros: cada grupo ocupa todo el ancho en el celular y los botones se
+   reparten parejo (no se cortan aunque el texto cambie). */
 .filter-group {
-    display: flex;
-    gap: 4px;
-    background: #f1f2f8;
-    padding: 4px;
-    border-radius: 999px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 3px;
+    background: var(--chip);
+    border-radius: var(--radius-md);
 }
 
 .filter-btn {
+    min-height: 40px;
+    padding: 4px 6px;
     border: none;
     background: transparent;
-    padding: 7px 14px;
-    border-radius: 999px;
+    border-radius: 9px;
     font-size: 13px;
-    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--text-mute);
+    cursor: pointer;
 }
 
 .filter-btn.active {
-    background: var(--brand-primary);
+    background: var(--brand-primary-dark);
     color: #fff;
 }
 
-/* ── Guest table ── */
-.guest-table {
-    width: 100%;
-    border-collapse: collapse;
+/* ── Invitados en el celular: una fila por persona, dos líneas ──
+     Nombre completo (se parte si es largo)          [Asiste]
+     5 personas · Novia · 01/12/2026 21:55                      */
+.guest-table,
+.guest-table tbody {
+    display: block;
 }
 
-.guest-table th,
-.guest-table td {
-    text-align: left;
-    padding: 12px 10px;
+.guest-table thead {
+    display: none;
+}
+
+.guest-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 10px;
+    padding: 12px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 14px;
 }
 
-.guest-table th {
-    color: var(--text-mute);
+.guest-table tr:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+/* salto de línea entre el nombre y los datos */
+.guest-table tr::after {
+    content: "";
+    order: 3;
+    flex: 0 0 100%;
+    height: 0;
+}
+
+.guest-table td {
+    display: block;
+    border: none;
+    padding: 0;
+}
+
+.guest-table td.c-nombre {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 16px;
     font-weight: 600;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: .03em;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
-.guest-table tbody tr:hover {
-    background: #fafbff;
+.guest-table td.c-asiste {
+    order: 2;
+    flex: none;
+}
+
+.guest-table td.c-personas,
+.guest-table td.c-lado,
+.guest-table td.c-fecha {
+    margin-top: 3px;
+    font-size: 13px;
+    color: var(--text-mute);
+    font-variant-numeric: tabular-nums;
+}
+
+.guest-table td.c-personas {
+    order: 4;
+}
+
+.guest-table td.c-lado {
+    order: 5;
+}
+
+.guest-table td.c-fecha {
+    order: 6;
+}
+
+.guest-table td.c-lado::before,
+.guest-table td.c-fecha::before {
+    content: "·";
+    margin-right: 10px;
+}
+
+.guest-table td.c-lado.is-empty {
+    display: none;
 }
 
 .badge {
-    padding: 3px 10px;
+    display: inline-block;
+    padding: 4px 10px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
@@ -552,30 +714,30 @@ button, input {
 }
 
 .badge-yes {
-    background: #e3f7ea;
-    color: #1c8a4b;
+    background: var(--ok-bg);
+    color: var(--ok);
 }
 
 .badge-no {
-    background: #fdeceb;
-    color: #c0392b;
+    background: var(--no-bg);
+    color: var(--no);
 }
 
 .empty-state {
     text-align: center;
-    padding: 44px 20px;
+    padding: 36px 16px;
     color: var(--text-mute);
     font-size: 14px;
 }
 
 .error-banner {
     text-align: center;
-    padding: 40px 20px;
-    color: #c0392b;
+    padding: 32px 20px;
+    color: var(--no);
     background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 28px;
+    margin-bottom: var(--gutter);
 }
 
 .error-banner .error-msg {
@@ -585,73 +747,165 @@ button, input {
 .error-banner .btn-primary {
     display: inline-block;
     width: auto;
-    padding: 10px 22px;
+    padding: 0 22px;
 }
 
-/* ── Responsive table: se apila en tarjetas en móvil ── */
-@media (max-width: 640px) {
+/* ── Desde 720 px: encabezado fijo en una fila y lista en tabla ── */
+@media (min-width: 720px) {
+    :root {
+        --gutter: 28px;
+    }
+
     .dash-header {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 14px 16px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        /* el contenido del encabezado se alinea con el ancho del cuerpo (1040 px) */
+        padding-left: max(var(--gutter), env(safe-area-inset-left), calc((100% - 1040px) / 2 + var(--gutter)));
+        padding-right: max(var(--gutter), env(safe-area-inset-right), calc((100% - 1040px) / 2 + var(--gutter)));
     }
 
-    .dash-id,
-    .dash-actions {
+    .dash-actions > * {
+        flex: none;
+    }
+
+    .btn-ghost {
+        min-height: 40px;
+    }
+
+    .stat-card {
+        padding: 18px 24px 20px;
+    }
+
+    .stat-label {
+        font-size: 14px;
+    }
+
+    .filter-btn {
+        font-size: 14px;
+        padding: 0 14px;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .table-section {
+        padding: 20px;
+    }
+
+    /* buscador + filtros en una fila; si no caben, el último grupo baja de línea */
+    .table-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    #searchInput {
+        flex: 1 1 220px;
+        width: auto;
+    }
+
+    .filter-group {
+        flex: none;
+    }
+
+    .filter-btn {
+        white-space: nowrap;
+    }
+
+    .guest-table {
+        display: table;
         width: 100%;
-    }
-
-    .dash-body {
-        padding: 20px 14px 48px;
-    }
-
-    /* Visitas ocupa todo el ancho; Confirmados/No Confirmados quedan
-       50/50 debajo — solo en móvil, en desktop siguen las 3 columnas
-       parejas de arriba. Se apoya en el orden fijo de STAT_DEFS
-       (visitas siempre primero) en vez de depender de una clase nueva. */
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .stats-grid .stat-card:first-child {
-        grid-column: 1 / -1;
+        border-collapse: collapse;
     }
 
     .guest-table thead {
-        display: none;
+        display: table-header-group;
     }
 
-    .guest-table,
-    .guest-table tbody,
-    .guest-table tr,
-    .guest-table td {
-        display: block;
-        width: 100%;
+    .guest-table tbody {
+        display: table-row-group;
     }
 
     .guest-table tr {
-        margin-bottom: 12px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        padding: 4px 14px;
+        display: table-row;
+        padding: 0;
     }
 
+    .guest-table tr::after {
+        display: none;
+    }
+
+    .guest-table th,
     .guest-table td {
-        border: none;
-        padding: 8px 0;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 4px 12px;
-        overflow-wrap: anywhere;
+        display: table-cell;
+        padding: 12px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: middle;
     }
 
-    .guest-table td::before {
-        content: attr(data-label);
+    .guest-table tr:last-child td {
+        border-bottom: none;
+        padding-bottom: 12px;
+    }
+
+    .guest-table th {
         color: var(--text-mute);
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
-        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .guest-table td.c-nombre {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .guest-table td.c-personas,
+    .guest-table td.c-lado,
+    .guest-table td.c-fecha {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text);
+    }
+
+    .guest-table td.c-fecha {
+        white-space: nowrap;
+        color: var(--text-mute);
+    }
+
+    .guest-table td.c-personas,
+    .guest-table th.c-personas {
+        text-align: right;
+        width: 1%;
+        white-space: nowrap;
+    }
+
+    .guest-table td.c-personas .u {
+        display: none;
+    }
+
+    .guest-table td.c-lado::before,
+    .guest-table td.c-fecha::before {
+        content: none;
+    }
+
+    .guest-table td.c-lado.is-empty {
+        display: table-cell;
+    }
+
+    .guest-table td.c-asiste {
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 720px) and (hover: hover) {
+    .guest-table tbody tr:hover td {
+        background: #fafafd;
     }
 }
