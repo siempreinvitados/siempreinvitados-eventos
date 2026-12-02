@@ -1,0 +1,494 @@
+/* ==========================================================================
+   Template "Arcos" — bautizo y presentación, elegante.
+   Azul rey intenso, hueso y dorado vivo. Letras serif muy legibles.
+   Se alternan escenas de fondo hueso (con arco azul) y de fondo azul (con arco
+   hueso); cada una sube tapando a la anterior con un borde curvo.
+
+   Reglas de lectura (contraste calculado):
+   - Sobre azul: dorado claro (#F6D56B, 6.6:1) y hueso.
+   - Sobre hueso: azul rey (#0C34B8, 8.3:1) en nombres, títulos y números;
+     dorado oscuro (#8A5F08, 4.9:1) solo en etiquetas chicas.
+   - El dorado vivo y metálico queda para lo decorativo grande.
+   ========================================================================== */
+:root {
+  --azul: #0C34B8;
+  --azul-h: #061F7A;
+  --azul-claro: #0F3AC6;                         /* solo el brillo sutil arriba del degradado azul */
+  --azul-prof: #041553;
+  --hueso: #F4EEDF;
+  --marfil: #E9DEC3;                              /* arco de fondo claro y arco del encaje */
+  --hueso-2: var(--marfil);
+  --hueso-3: #FBF8F0;
+  --oro: #D9A526;
+  --oro-c: #F6D56B;
+  --oro-h: #A67710;
+  --oro-t: #8A5F08;
+  --oro-t2: #7A5206;                              /* dorado oscuro para etiquetas sobre marfil (5.2:1) */
+  --tinta: #14224F;
+  --serif: "Playfair Display", "Didot", Georgia, serif;
+  --sans: "Jost", "Avenir Next", system-ui, sans-serif;
+  --aw: min(calc(100vw - 36px), 440px);            /* ancho de los arcos */
+  --foil-claro: linear-gradient(100deg, #F6D56B 0%, #FFF2B8 24%, #F0C94F 46%, #FFE48A 68%, #F6D56B 100%);
+  --foil-oscuro: linear-gradient(100deg, #6B4604 0%, #8F6410 30%, #A67710 50%, #8F6410 70%, #6B4604 100%);   /* nombre grande sobre claro: ≥ 3:1 */
+  --relleno-oro: linear-gradient(135deg, #FFF0B0, #F6D56B 30%, #D9A526 55%, #F6D56B 78%, #B8860B);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 112.5%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--azul-h); color: var(--hueso);
+  font-family: var(--sans); font-weight: 400; font-size: 1rem; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums;
+}
+main { overflow-x: clip; }
+img { max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; }
+
+/* ---------- Ornamentos: dibujo en código o imagen de resources/arte ---------- */
+.orn { display: block; pointer-events: none; }
+.orn svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* con imagen: se usa como molde y se pinta del tono (oro metálico, hueso…) */
+.orn.con-imagen {
+  background: var(--foil-img, var(--relleno-oro)); background-size: cover;
+  -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat;
+}
+.orn.con-imagen[data-tono="hueso"] { background: var(--hueso); }
+.orn.con-imagen[data-tono="oscuro"] { background: var(--oro-t); }
+
+/* ---------- Dorado metálico en letras, con destello ----------
+   Solo los títulos dorados (.oro sobre azul, .oro-osc sobre hueso) llevan un haz
+   de luz que los cruza cada pocos segundos, sobre el degradado dorado que fluye
+   despacio. Los textos chicos dorados no se mueven. */
+.oro, .oro-osc {
+  background-repeat: no-repeat;
+  background-size: 300% 100%, 260% 100%;
+  background-position: 170% 0, 130% 0;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: destello 6.5s ease-in-out var(--dly, 0s) infinite;
+}
+.oro {
+  background-image: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .95) 50%, transparent 60%), var(--foil-img, var(--foil-claro));
+  filter: drop-shadow(0 2px 0 rgba(4, 21, 83, .4)) drop-shadow(0 0 9px rgba(246, 213, 107, .28));
+}
+.oro-osc {
+  background-image: linear-gradient(105deg, transparent 40%, rgba(255, 244, 205, .95) 50%, transparent 60%), var(--foil-oscuro);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .5));
+}
+@keyframes destello {
+  0%, 52% { background-position: 170% 0, 130% 0; }
+  100% { background-position: -70% 0, -130% 0; }
+}
+
+/* ---------- Chispas que titilan ---------- */
+.chispas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.chispas i { position: absolute; display: block; opacity: 0; animation: titila var(--t, 3.4s) ease-in-out var(--d, 0s) infinite; }
+.chispas svg { display: block; width: 100%; height: 100%; }
+@keyframes titila {
+  0%, 100% { opacity: 0; transform: scale(.35) rotate(0); }
+  50% { opacity: .9; transform: scale(1) rotate(24deg); }
+}
+
+/* ---------- Rayos de luz (cónico, sin imagen) ---------- */
+.rayos {
+  position: absolute; z-index: 0; inset: 0 0 38%; pointer-events: none; opacity: .9;
+  background: repeating-conic-gradient(from -42deg at 50% -8%, rgba(217, 165, 38, .17) 0 3.2deg, transparent 3.2deg 9deg);
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 0, #000, transparent 72%);
+          mask-image: radial-gradient(ellipse 80% 90% at 50% 0, #000, transparent 72%);
+}
+.rayos.con-imagen { inset: 0 0 auto; height: 70%; opacity: .5; z-index: 0; -webkit-mask: var(--img) top center / 100% 100% no-repeat; mask: var(--img) top center / 100% 100% no-repeat; }
+.rayos-oro.con-imagen { opacity: .36; }
+.rayos-claro.con-imagen { opacity: .3; }
+.rayos-claro:not(.con-imagen) { background: repeating-conic-gradient(from -42deg at 50% -8%, rgba(244, 238, 223, .14) 0 3.2deg, transparent 3.2deg 9deg); }
+.rayos-oro { background: repeating-conic-gradient(from -42deg at 50% -8%, rgba(246, 213, 107, .13) 0 3.2deg, transparent 3.2deg 9deg); }
+
+
+/* ==========================================================================
+   Composición: 2 o 3 arcos sobrepuestos, desplazados y cortados por el borde de
+   la pantalla (como en el video de referencia). Cada escena tiene una columna
+   .comp; los arcos se acomodan con variables en el propio HTML:
+     --x (izquierda)  --w (ancho)  --t (arriba)  --b (abajo)   (% o svh)
+   .abs = posición fija dentro de la escena; .flujo = va en el flujo y hace
+   crecer la escena según su contenido.
+   Capas: .a-fondo (grande, borde dorado fino) · .a-medio (patrón de encaje)
+   · .a-frente (el contenido, con borde punteado).
+   ========================================================================== */
+.comp { position: relative; width: min(100%, 480px); margin: 0 auto; }
+.arco { --r: 999px; position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r) var(--r) 0 0; text-align: center; }
+.abs { position: absolute; left: var(--x, 0); width: var(--w, 100%); top: var(--t, 0); bottom: var(--b, 0); }
+.flujo { position: relative; margin-left: var(--x, 0); width: var(--w, 100%); margin-top: var(--t, 0); }
+.a-fondo { z-index: 1; box-shadow: inset 0 0 0 1.5px var(--borde); }
+.a-medio { z-index: 2; }
+.a-frente { z-index: 3; }
+.c-azul, .c-azul2 {
+  --borde: rgba(246, 213, 107, .85); --borde-p: rgba(246, 213, 107, .6);
+  background: linear-gradient(180deg, var(--azul-claro) 0%, var(--azul) 45%, #0A2DA0 100%); color: var(--hueso);
+}
+.c-hueso {   /* arco frontal con texto: hueso claro */
+  --borde: rgba(166, 119, 16, .8); --borde-p: rgba(166, 119, 16, .55);
+  background: var(--hueso-3) var(--papel-img, none); color: var(--tinta);
+}
+.c-marfil, .c-oro {   /* arco de fondo claro y arco del encaje: marfil (el dorado ya no se usa de relleno) */
+  --borde: rgba(166, 119, 16, .75); --borde-p: rgba(166, 119, 16, .5);
+  background: var(--marfil) var(--papel-img, none); color: var(--tinta);
+}
+/* borde interior fino y punteado (como el del video) */
+.a-frente::before, .a-medio::before { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: var(--r) var(--r) 0 0; inset: 9px 9px -30px; border: 1px solid var(--borde); border-bottom: 0; }
+.a-frente::after, .a-medio::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: var(--r) var(--r) 0 0; inset: 17px 17px -30px; border: 1.5px dotted var(--borde-p); border-bottom: 0; }
+.a-medio::before { display: none; }
+.a-medio::after { inset: 12px 12px -30px; }
+/* patrón de encaje (dorado fino, tono sobre tono) dentro del arco: imagen arco-encaje o, si no hay, el rosetón en código */
+.arco .patron { position: absolute; z-index: 0; left: 50%; top: 5%; width: 130%; aspect-ratio: 1; transform: translateX(-50%); opacity: .8; }
+.arco .patron.con-imagen { left: 5%; top: 4%; width: 90%; height: 100%; aspect-ratio: auto; transform: none; opacity: .85; -webkit-mask: var(--img) center top / 100% 100% no-repeat; mask: var(--img) center top / 100% 100% no-repeat; }
+/* esquinas de encaje al pie */
+.esquina { position: absolute; bottom: 0; z-index: 5; width: 30%; aspect-ratio: 1; opacity: .95; pointer-events: none; }
+.esquina.con-imagen { -webkit-mask-position: left bottom; mask-position: left bottom; }
+.esq-l { left: 0; } .esq-r { right: 0; transform: scaleX(-1); }
+.arco .esquina { bottom: 4px; width: 34%; }
+.arco .esq-l { left: 4px; } .arco .esq-r { right: 4px; }
+
+/* ==========================================================================
+   Portada. La pantalla se queda fija (pin) y el azul de Camila sube desde abajo
+   con un borde difuminado (máscara): script.js anima --p de 0 a 1 en
+   .portada-stage; --e es la altura del borde (en % de la pantalla, desde
+   abajo), de -30 a 130, y el borde está difuminado en un 30% de la pantalla.
+   Camila ya está completa detrás de la máscara: se ve mientras sube. Sin GSAP o
+   con movimiento reducido no hay pin: las dos portadas quedan apiladas.
+   ========================================================================== */
+.portada { position: relative; }
+.portada-stage { position: relative; }
+.hero { position: relative; height: 100svh; min-height: 540px; overflow: hidden; }
+.hero .comp { height: 100%; }
+/* la base de los arcos se difumina en el fondo: no queda un borde plano (cuadrado) */
+.hero .arco { -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+.hero-a { z-index: 1; color: var(--hueso); background: linear-gradient(180deg, #0A2DA0, #082A94); }   /* Camila: azul rey, fondo más profundo para que el arco resalte */
+.hero-b { z-index: 5; color: var(--tinta); background: var(--hueso) var(--papel-img, none); }   /* Santiago: hueso y dorado */
+.portada.is-pinned .portada-stage { height: 100svh; overflow: hidden; --p: 0; --e: calc(var(--p) * 160 - 30); }
+.portada.is-pinned .hero { position: absolute; inset: 0; min-height: 0; }
+.portada.is-pinned .hero-b {
+  -webkit-mask-image: linear-gradient(to top, #000 calc((var(--e) - 15) * 1%), transparent calc((var(--e) + 15) * 1%));
+          mask-image: linear-gradient(to top, #000 calc((var(--e) - 15) * 1%), transparent calc((var(--e) + 15) * 1%));
+}
+.hero-txt { position: relative; z-index: 2; padding: calc(var(--aw) * .26) 0 0 var(--sx, 0); padding-right: var(--sxr, 0); }
+.kicker { font: 500 .68rem/1.35 var(--sans); letter-spacing: .17em; text-transform: uppercase; }
+.rol { margin-top: .7em; font: italic 500 1.12rem/1.25 var(--serif); }
+.nombre { margin-top: .08em; font: 700 calc(var(--aw) * .155)/1.04 var(--serif); letter-spacing: -.005em; text-wrap: balance; }
+.apellido { margin-top: .5em; font: 500 .85rem/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+.c-azul .kicker, .c-azul2 .kicker { color: var(--oro-c); }
+.c-azul .rol, .c-azul .apellido, .c-azul2 .rol, .c-azul2 .apellido { color: var(--hueso); }
+.c-hueso .kicker, .c-hueso .apellido, .c-marfil .kicker, .c-marfil .apellido, .c-oro .kicker, .c-oro .apellido { color: var(--oro-t2); }
+.c-hueso .rol, .c-marfil .rol, .c-oro .rol { color: var(--tinta); }
+.c-hueso .nombre { color: var(--azul); }
+.hero-paloma { position: absolute; z-index: 3; left: var(--px, 9%); top: var(--py, 50%); width: 23%; aspect-ratio: 230 / 160; animation: flota 5s ease-in-out infinite; }
+.hero-paloma-b { transform: scaleX(-1); animation-name: flota-b; }
+@keyframes flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes flota-b { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+
+/* La foto sale de abajo del arco dorado (nicho); el recorte lleva los bordes difuminados */
+.foto { position: absolute; z-index: 2; left: var(--l, 0); right: var(--r, 0); bottom: 6svh; margin: 0; display: flex; justify-content: center; }
+.foto::before { content: ""; position: absolute; z-index: -1; inset: 6% 0 0; background: radial-gradient(closest-side, rgba(255, 246, 215, .6), transparent 82%); }
+.foto img {
+  display: block; width: var(--pw, 110%); max-width: none; height: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(#000 82%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(#000 82%, transparent);
+          mask-composite: intersect;
+  filter: drop-shadow(0 6px 10px rgba(138, 95, 8, .22));
+}
+
+/* ==========================================================================
+   Páginas abiertas (todo menos las portadas): fondo hueso fijo, mucho aire,
+   separadores dorados finos y esquinas de encaje. El azul rey solo aparece en
+   tarjetas puntuales (fecha, confirmación, despedida).
+   ========================================================================== */
+.sec { position: relative; z-index: 3; overflow-x: clip; }
+.sec-hueso { background: var(--hueso) var(--papel-img, none); color: var(--tinta); }
+.abierta { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 13svh 26px 11svh; }
+.abierta > * { position: relative; z-index: 1; }
+.abierta > .esquina { position: absolute; z-index: 0; bottom: 0; width: min(34%, 170px); aspect-ratio: 1; opacity: .9; }
+.abierta > .esq-l { left: 0; }
+.abierta > .esq-r { right: 0; transform: scaleX(-1); }
+.esquina.con-imagen { -webkit-mask-position: left bottom; mask-position: left bottom; }
+
+.titulo { font: 600 clamp(1.8rem, 7.4vw, 2.3rem)/1.15 var(--serif); color: var(--azul); text-wrap: balance; max-width: 16ch; }
+.sub { margin-top: .7em; font-size: 1.02rem; max-width: 28ch; text-wrap: balance; }
+.sec-hueso .kicker { color: var(--oro-t); }
+.floron { width: 230px; max-width: 80%; height: 30px; margin: 18px auto; }
+.cruz-chica { width: 34px; height: 56px; margin: 0 auto 14px; }
+
+.inv .floron { margin-top: 0; }
+.nombre-m { margin: .02em 0 .1em; font: 700 clamp(2.3rem, 11.5vw, 3.2rem)/1.06 var(--serif); color: var(--azul); }
+.inv .rol { margin-top: .55em; font: italic 500 1.12rem/1.25 var(--serif); }
+.inv .concha { width: 50px; height: 56px; margin: 22px auto 0; }
+
+/* emblema: olivo, cruz y dos palomas */
+.emblema { position: relative; width: min(100%, 360px); aspect-ratio: 400 / 262; margin: 0 auto 8px; flex: none; }
+.emblema .olivo { position: absolute; left: 2%; right: 2%; top: 0; aspect-ratio: 400 / 210; }
+.emblema .cruz { position: absolute; left: 50%; top: 22%; width: 15%; aspect-ratio: 80 / 130; transform: translateX(-50%); }
+.emblema .paloma-l { position: absolute; left: 0; top: 50%; width: 29%; aspect-ratio: 230 / 160; animation: flota 5s ease-in-out infinite; }
+.emblema .paloma-r { position: absolute; right: 0; top: 50%; width: 29%; aspect-ratio: 230 / 160; transform: scaleX(-1); animation: flota-b 5s ease-in-out 1.2s infinite; }
+.angelito { position: absolute; top: 2%; width: 20%; aspect-ratio: 1; opacity: .9; }
+.angelito-l { left: 0; } .angelito-r { right: 0; transform: scaleX(-1); }
+
+/* ---------- Gracias ---------- */
+.gracias { padding-bottom: 22svh; }
+.gracias .espiritu { width: 100px; height: 100px; margin: 0 auto 6px; }
+.gracias-lista { display: grid; gap: 22px; max-width: 28ch; margin: 22px auto 0; }
+.gracias-lista p { font-size: 1.04rem; }
+.gracias-lista span { display: block; margin-bottom: 2px; font: italic 600 1.18rem var(--serif); color: var(--oro-t); }
+.gracias .manos { width: 56px; height: 56px; margin: 20px auto 0; }
+
+/* ---------- Papás y padrino ---------- */
+.familia .titulo { margin-top: 4px; }
+.persona { margin-top: .5em; font: 500 1.2rem/1.55 var(--sans); color: var(--tinta); }
+.familia .floron { margin: 26px auto 22px; }
+.familia .biblia { width: 60px; height: 60px; margin: 22px auto 0; }
+.vela { position: absolute; bottom: 8%; width: 9%; aspect-ratio: 3 / 4; opacity: .9; }
+.vela-l { left: 6%; } .vela-r { right: 6%; }
+
+/* ---------- Tarjeta azul puntual (fecha y despedida) ---------- */
+.tarjeta {
+  position: relative; isolation: isolate; overflow: hidden; width: min(100%, 380px); padding: 46px 26px 56px;
+  border-radius: 26px; text-align: center; color: var(--hueso);
+  background: linear-gradient(180deg, var(--azul-claro), var(--azul) 45%, #0A2DA0);
+  box-shadow: 0 0 0 1px rgba(246, 213, 107, .75), 0 22px 44px rgba(12, 52, 184, .22);
+}
+.tarjeta::before { content: ""; position: absolute; z-index: -1; inset: 8px; border: 1px solid rgba(246, 213, 107, .5); border-radius: 19px; pointer-events: none; }
+.tarjeta > * { position: relative; z-index: 1; }
+.tarjeta > .chispas { position: absolute; z-index: 0; }
+.tarjeta > .esquina { position: absolute; z-index: 0; bottom: 4px; width: 34%; aspect-ratio: 1; opacity: .95; }
+.tarjeta > .esq-l { left: 4px; }
+.tarjeta > .esq-r { right: 4px; transform: scaleX(-1); }
+
+/* ---------- Fecha y lugares ---------- */
+.etiqueta { font: 500 .8rem/1.2 var(--sans); letter-spacing: .32em; text-indent: .32em; text-transform: uppercase; color: var(--oro-c); }
+.dia { margin: .02em 0; font: 700 clamp(6rem, 30vw, 8.2rem)/.95 var(--serif); }
+.mes { font: italic 500 1.7rem/1.1 var(--serif); color: var(--hueso); }
+.anio { margin-top: .5em; font: 500 1rem/1 var(--sans); letter-spacing: .38em; text-indent: .38em; color: var(--oro-c); }
+.lugares { display: grid; width: min(100%, 380px); margin: 56px auto 0; }
+.lugar { padding: 0 0 8px; }
+.lugar + .lugar { margin-top: 34px; padding-top: 34px; border-top: 1px solid rgba(166, 119, 16, .4); }
+.lugar .icono { width: 44px; height: 44px; margin: 0 auto 8px; }
+.lugar h3 { font: 600 1.6rem/1.15 var(--serif); color: var(--azul); }
+.sitio { margin-top: .5em; font: 500 1.08rem/1.4 var(--sans); color: var(--tinta); text-wrap: balance; }
+.sitio small { font-size: .92rem; font-weight: 400; }
+.horas { list-style: none; margin: 14px 0 20px; padding: 0; display: grid; gap: 6px; color: var(--tinta); }
+.horas b { margin-right: .4em; font: 600 1.1rem var(--serif); color: var(--azul); }
+
+/* ---------- Cuenta regresiva ---------- */
+.cuenta .titulo { margin-top: 4px; max-width: 14ch; }
+.countdown { display: flex; justify-content: center; gap: 10px; margin: 30px 0 32px; }
+.countdown div {
+  display: grid; justify-items: center; gap: 4px; width: clamp(62px, 19vw, 78px); padding: 16px 0 12px;
+  border: 1px solid rgba(166, 119, 16, .55); border-radius: 14px; background: var(--hueso-3);
+}
+.countdown span { font: 700 clamp(1.8rem, 8.6vw, 2.3rem)/1 var(--serif); color: var(--azul); font-variant-numeric: lining-nums tabular-nums; }
+.countdown small { font: 500 .6rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--oro-t); }
+
+/* ---------- Galería ---------- */
+.galeria .sub { margin-bottom: 0; }
+.gallery-wrap { position: relative; width: min(290px, 74vw); margin: 40px auto 30px; }
+.gallery { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; }
+.gal-cell {
+  position: absolute; inset: 0; padding: 10px 10px 36px; border-radius: 4px; background: var(--hueso-3);
+  box-shadow: 0 0 0 1px rgba(246, 213, 107, .55), 0 16px 36px rgba(4, 21, 83, .55);
+}
+.gal-cell:nth-child(1) { transform: rotate(-6deg) translate(-8px, 4px); }
+.gal-cell:nth-child(2) { transform: rotate(5deg) translate(10px, -6px); }
+.gal-cell:nth-child(3) { transform: rotate(-2deg) translate(-4px, -10px); }
+.gal-cell:nth-child(4) { transform: rotate(7deg) translate(6px, 8px); }
+.gal-cell:nth-child(5) { transform: rotate(-4deg) translate(0, 0); }
+.gal-cell:nth-child(6) { transform: rotate(3deg) translate(-6px, 6px); }
+.gal-cell:nth-child(7) { transform: rotate(-7deg) translate(8px, -4px); }
+.gal-cell:nth-child(8) { transform: rotate(2deg) translate(-2px, 2px); }
+.gal-cell img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+.gal-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 2px; background: radial-gradient(circle at 50% 40%, #fff, var(--hueso-2)); }
+.gal-placeholder svg { width: 46%; }
+.btn-replay {
+  padding: 8px 18px; border: 0; background: transparent; cursor: pointer;
+  color: var(--oro-c); font-size: .98rem; text-decoration: underline; text-underline-offset: 4px;
+  opacity: 0; pointer-events: none; transition: opacity .4s;
+}
+.btn-replay.is-visible { opacity: 1; pointer-events: auto; }
+
+/* ---------- Confirmación ---------- */
+.rsvp .sub { margin-bottom: 30px; }
+.rsvp-card {
+  position: relative; width: min(400px, 100%); padding: 34px 24px 30px; text-align: center;
+  background: linear-gradient(180deg, var(--azul-claro), var(--azul) 45%, #0A2DA0);
+  color: var(--hueso); border-radius: 26px;
+  box-shadow: 0 0 0 1px rgba(246, 213, 107, .75), 0 22px 44px rgba(12, 52, 184, .22);
+}
+.rsvp-card::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(246, 213, 107, .5); border-radius: 19px; pointer-events: none; }
+.rsvp-step { display: none; }
+.rsvp-step.is-active { display: block; animation: paso .35s ease; }
+@keyframes paso { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rsvp-hint { margin-bottom: 18px; font: 500 1.15rem/1.3 var(--serif); color: var(--oro-c); }
+.attend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.attend-option {
+  display: grid; gap: 2px; padding: 16px 8px; cursor: pointer;
+  border: 1px solid rgba(246, 213, 107, .7); border-radius: 14px; background: rgba(255, 255, 255, .07); color: var(--hueso);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.attend-option strong { font: 600 1.12rem var(--serif); }
+.attend-option span { font-size: .88rem; opacity: .85; }
+.attend-option.is-selected { background: var(--oro-c); border-color: var(--oro-c); color: var(--azul-h); }
+.attend-option.is-selected span { opacity: 1; }
+.field { display: grid; gap: 8px; margin: 0 0 20px; text-align: left; }
+.field-label { font: italic 600 1.12rem var(--serif); color: var(--oro-c); }
+.field-input { width: 100%; padding: 12px 14px; border: 1px solid rgba(246, 213, 107, .8); border-radius: 12px; font: 400 1.02rem var(--sans); color: var(--tinta); background: var(--hueso-3); }
+.field-input:disabled { background: #D9D4C6; }
+.anon { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
+.anon input { accent-color: var(--oro-c); width: 18px; height: 18px; }
+.counter { display: flex; align-items: center; gap: 12px; }
+.counter-btn { width: 42px; height: 42px; border-radius: 50%; cursor: pointer; border: 1px solid var(--oro-c); background: transparent; color: var(--oro-c); font-size: 1.3rem; line-height: 1; }
+.counter-num { font: 700 1.7rem var(--serif); min-width: 1.6ch; text-align: center; }
+.counter-label { font-size: .92rem; }
+.summary { display: grid; gap: 10px; margin: 0 0 22px; text-align: left; }
+.summary div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(246, 213, 107, .35); }
+.summary dt { font: italic 600 1.05rem var(--serif); color: var(--oro-c); }
+.summary dd { margin: 0; }
+.step-btns { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 18px; }
+.btn-back { border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; font-size: .98rem; color: var(--hueso); }
+.step-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+.step-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(244, 238, 223, .3); }
+.step-dots i.is-active { background: var(--oro-c); }
+.step-dots i.is-done { background: var(--oro); }
+.rsvp-done-title { margin-bottom: 8px; font: 600 1.7rem/1.2 var(--serif); color: var(--oro-c); }
+.rsvp-done .btn { margin-top: 18px; }
+
+
+
+/* ---------- Galería, confirmación y despedida ---------- */
+.galeria .gallery-wrap { width: min(280px, 72vw); margin: 40px auto 28px; }
+.galeria .gal-cell { box-shadow: 0 0 0 1px rgba(166, 119, 16, .35), 0 14px 30px rgba(20, 34, 79, .28); }
+.galeria .btn-replay { color: var(--azul); }
+.rsvp { padding-bottom: 14svh; }
+.rsvp .sub { margin-bottom: 34px; }
+.rsvp-card { margin: 0 auto; }
+.cierre { padding-bottom: 150px; }
+.cierre .cruz-chica { margin-bottom: 8px; }
+.farewell { font: 700 clamp(2.3rem, 11vw, 3.1rem)/1.1 var(--serif); text-wrap: balance; }
+.cierre .floron { margin: 12px auto; width: 200px; }
+.firma { margin-top: .3em; font: italic 600 1.3rem/1.35 var(--serif); color: var(--oro-c); }
+.promo { margin-top: 7svh; font-size: .92rem; color: var(--tinta); }
+.promo-link { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--azul); }
+
+/* ==========================================================================
+   Botones y modales
+   ========================================================================== */
+.btn {
+  display: inline-block; padding: 13px 30px; border-radius: 999px; cursor: pointer;
+  border: 1px solid transparent; font: 500 1rem var(--sans); letter-spacing: .03em; text-decoration: none;
+}
+.btn-azul { background: var(--azul); color: var(--hueso-3); box-shadow: 0 0 0 1px rgba(217, 165, 38, .85); }
+.btn-azul:hover { background: var(--azul-h); }
+.btn-oro { background: var(--relleno-oro); color: var(--azul-h); box-shadow: 0 2px 10px rgba(4, 21, 83, .25); }
+.btn-whatsapp { background: #1F8F55; color: #fff; }
+.modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(4, 21, 83, .66); opacity: 0; transition: opacity .25s; }
+.modal.is-visible { opacity: 1; }
+.modal-box {
+  position: relative; width: min(360px, 100%); padding: 30px 24px 26px; text-align: center;
+  background: var(--hueso-3); color: var(--tinta); border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--oro), 0 24px 60px rgba(4, 21, 83, .5);
+}
+.modal-close { position: absolute; top: 8px; right: 10px; width: 38px; height: 38px; border: 0; background: none; cursor: pointer; font-size: 1.7rem; line-height: 1; color: var(--tinta); }
+.modal-title { margin-bottom: 8px; font: 600 1.5rem/1.2 var(--serif); color: var(--azul); }
+.modal-sub { margin-bottom: 18px; font-size: .98rem; }
+.modal-devices { display: grid; gap: 12px; margin: 0 0 22px; text-align: left; }
+.modal-devices dt { font: italic 600 1.05rem var(--serif); color: var(--oro-t); }
+.modal-devices dd { margin: 0; font-size: .95rem; }
+
+.float-btn {
+  position: fixed; z-index: 10; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 160%); padding: 12px 28px; border-radius: 999px;
+  background: var(--relleno-oro); color: var(--azul-h); text-decoration: none; white-space: nowrap;
+  font: 500 1rem var(--sans); letter-spacing: .03em;
+  box-shadow: 0 0 0 1px rgba(138, 95, 8, .6), 0 10px 26px rgba(4, 21, 83, .35);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.float-btn.is-visible { transform: translate(-50%, 0); }
+
+/* ---------- Música ---------- */
+.musica {
+  position: fixed; z-index: 20; top: calc(12px + env(safe-area-inset-top)); right: 12px;
+  width: 46px; height: 46px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--oro); background: rgba(244, 238, 223, .94);
+  box-shadow: 0 4px 14px rgba(4, 21, 83, .3); -webkit-tap-highlight-color: transparent;
+  display: grid; place-items: center;
+}
+.musica-barras { display: flex; align-items: center; gap: 3px; height: 20px; }
+.musica-barras i { display: block; width: 3px; height: 8px; border-radius: 2px; background: var(--oro-t); transform-origin: 50% 50%; }
+.musica-barras i:nth-child(2) { height: 14px; } .musica-barras i:nth-child(3) { height: 18px; } .musica-barras i:nth-child(4) { height: 11px; }
+.musica::after { content: ""; position: absolute; width: 28px; height: 2px; border-radius: 2px; background: var(--azul); transform: rotate(-45deg); }
+.musica.is-playing::after { display: none; }
+.musica.is-playing .musica-barras i { animation: barra .9s ease-in-out infinite; }
+.musica.is-playing .musica-barras i:nth-child(2) { animation-delay: .15s; }
+.musica.is-playing .musica-barras i:nth-child(3) { animation-delay: .3s; }
+.musica.is-playing .musica-barras i:nth-child(4) { animation-delay: .45s; }
+@keyframes barra { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1.15); } }
+
+/* ==========================================================================
+   Apertura
+   ========================================================================== */
+.gate {
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; width: 100%; height: 100%;
+  margin: 0; padding: 0; border: 0; cursor: pointer; color: var(--hueso); font: inherit;
+  background: radial-gradient(90% 60% at 50% 38%, var(--azul-claro), var(--azul) 55%, var(--azul-h));
+  -webkit-tap-highlight-color: transparent; --espera: 4s;
+  animation: gate-fuera .8s ease 4.6s forwards;   /* respaldo sin GSAP */
+}
+.gate:focus { outline: none; }
+.gate:focus-visible .gate-cta { outline: 2px solid var(--oro-c); outline-offset: 4px; }
+.gate.is-opening { pointer-events: none; cursor: default; }
+.gate.sin-musica .gate-linea, .gate.sin-musica .gate-cta, .gate.sin-musica .gate-timer { display: none; }
+.gate-rayos {
+  position: absolute; left: 50%; top: 38%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+  background: repeating-conic-gradient(rgba(246, 213, 107, .11) 0 3deg, transparent 3deg 11deg);
+  -webkit-mask-image: radial-gradient(circle, #000, transparent 20%); mask-image: radial-gradient(circle, #000, transparent 20%);
+  animation: giro 140s linear infinite;
+}
+@keyframes giro { to { transform: rotate(360deg); } }
+.gate-cuerpo {
+  position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 0 28px 4svh; text-align: center; animation: gate-in .7s ease .2s both;
+}
+.gate-cuerpo > * { max-width: 320px; }
+.gate-cruz { width: 46px; height: 76px; margin-bottom: 6px; filter: drop-shadow(0 2px 6px rgba(4, 21, 83, .4)); }
+.gate-floron { width: 170px; height: 29px; }
+.gate-linea { font: italic 500 1.15rem/1.35 var(--serif); color: var(--hueso); }
+.gate-cta {
+  margin-top: 6px; padding: 12px 26px; border: 1px solid var(--oro-c); border-radius: 999px;
+  font: 600 clamp(1.15rem, 5.4vw, 1.4rem)/1.25 var(--serif); color: var(--oro-c); text-wrap: balance;
+}
+.gate-timer { width: 64px; height: 2px; margin-top: 8px; border-radius: 2px; background: var(--oro-c); transform-origin: center; animation: gate-timer calc(var(--espera) - .2s) linear .2s forwards; }
+@keyframes gate-in { from { opacity: 0; } }
+@keyframes gate-timer { to { transform: scaleX(0); } }
+@keyframes gate-fuera { to { opacity: 0; visibility: hidden; } }
+
+/* ==========================================================================
+   Animaciones de entrada (solo con GSAP; script.js agrega html.anim)
+   ========================================================================== */
+html.anim .rev { opacity: 0; transform: translateY(22px); }
+html.anim .tipea { clip-path: inset(-12% 100% -12% -2%); }
+
+:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.c-azul :focus-visible, .tarjeta :focus-visible, .rsvp-card :focus-visible { outline-color: var(--oro-c); }
+
+@media (min-width: 760px) {
+  :root { --aw: 440px; }
+}
+@media (max-height: 700px) {
+  .hero-txt { padding-top: calc(var(--aw) * .22); }
+  .nombre { font-size: calc(var(--aw) * .15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gate { display: none; }
+  .oro, .oro-osc, .chispas i, .hero-paloma, .hero-paloma-b, .emblema .paloma-l, .emblema .paloma-r, .despedida .paloma-l, .despedida .paloma-r, .musica-barras i { animation: none !important; }
+  .chispas i { opacity: .7; }
+  .float-btn, .modal, .btn-replay { transition: none; }
+  .rsvp-step.is-active { animation: none; }
+}

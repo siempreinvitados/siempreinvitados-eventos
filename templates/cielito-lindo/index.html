@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cielito Lindo, plantillas</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared/cielito.css">
+  <style>
+    body { margin: 0; background: #fff; color: var(--cl-azul-tinta); font: 300 17px/1.6 "Jost", system-ui, sans-serif; }
+    main { max-width: 560px; margin: 0 auto; padding: 10svh 24px 8svh; }
+    h1 { margin: 0 0 8px; font: 400 clamp(2.2rem, 9vw, 3rem)/1.05 "Bodoni Moda", Georgia, serif; }
+    .lead { margin: 0 0 40px; max-width: 40ch; }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+    a {
+      display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: center;
+      padding: 18px; border-radius: 14px; text-decoration: none; color: inherit;
+      box-shadow: 0 0 0 1px rgba(201, 164, 76, .55);
+      transition: box-shadow .2s, background-color .2s;
+    }
+    a:hover, a:focus-visible { box-shadow: 0 0 0 2px var(--cl-dorado); background: #FFFCF4; outline: none; }
+    .thumb { height: 64px; border-radius: 10px; display: grid; place-items: center; }
+    .thumb span { width: 70%; }
+    .t1 { background: linear-gradient(180deg, #FFF6DA, var(--cl-azul-rey)); color: var(--cl-dorado-claro); }
+    .t2 { background: #fff; box-shadow: inset 0 0 0 1px var(--cl-dorado); color: var(--cl-dorado); border-radius: 32px 32px 8px 8px; }
+    .t3 { background: var(--cl-azul-rey); color: var(--cl-dorado-claro); }
+    h2 { margin: 0; font: 400 1.3rem/1.2 "Bodoni Moda", Georgia, serif; }
+    p.desc { margin: 2px 0 0; font-size: .95rem; }
+    .note { margin: 40px 0 0; font-size: .9rem; opacity: .75; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cielito Lindo</h1>
+    <p class="lead">Tres propuestas para una invitación doble: el bautizo de un niño y la presentación de una bebé. Todas usan datos de ejemplo.</p>
+    <ol>
+      <li><a href="opcion-1-constelaciones/index.html">
+        <div class="thumb t1"><span data-cl="constelacion" data-cl-arg="violin"></span></div>
+        <div><h2>Dos cielitos lindos</h2><p class="desc">Cada festejado a pantalla completa con sus colores, papás y padrinos, y mucho papel picado. Al hacer scroll, el azul de Valentina sube suave desde abajo. Abajo, las secciones alternan crema y azul, separadas con papel picado.</p></div>
+      </a></li>
+      <li><a href="opcion-2-retablo/index.html">
+        <div class="thumb t2"><span data-cl="angel" data-cl-arg="violin"></span></div>
+        <div><h2>Retablo de ángeles</h2><p class="desc">Un retablo blanco y dorado que se abre. Cada ceremonia es un arco con su cielo, y unos angelitos músicos se asoman.</p></div>
+      </a></li>
+      <li><a href="opcion-3-loteria/index.html">
+        <div class="thumb t3"><span data-cl="estrella"></span></div>
+        <div><h2>El Sol y La Estrella</h2><p class="desc">Cada niño es una carta de lotería, y la fiesta es El Músico. El cielo se parte en diagonal con una costura dorada.</p></div>
+      </a></li>
+    </ol>
+    <p class="note">Borradores de Siempre Invitados.</p>
+  </main>
+  <script src="shared/cielito.js"></script>
+  <script>CL.mount();</script>
+</body>
+</html>
