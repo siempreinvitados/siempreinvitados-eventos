@@ -1,2 +1,4 @@
-shared/firebase-config.js
-mi-bautizo/shared/firebase-config.legacy.js
+public/shared/firebase-config.js
+public/mi-bautizo/shared/firebase-config.legacy.js
+# material fuente pesado (originales de imágenes de IA): no se versiona
+borradores/*/originales/

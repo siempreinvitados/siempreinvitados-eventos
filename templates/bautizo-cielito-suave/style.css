@@ -113,7 +113,7 @@ a:focus-visible, button:focus-visible, .gate:focus-visible { outline: 3px solid 
 
 /* ───────── 1 · Portada y festejados: cascada de dos arcos grandes ─────────
    Cada arco mide 125% de la escena (.cascada) y se pega a un lado: el 1 (invitación) a la derecha y el 2
-   (largo: Iván Jesús, Aylin, papás y padrino) a la izquierda. En el celular el borde de la pantalla los
+   (largo: Leonardo, Valeria, papás y padrino) a la izquierda. En el celular el borde de la pantalla los
    corta (como en la referencia); en escritorio la escena es una columna de 560 px y los arcos se salen de
    ella sin cortarse.
    Arco 1: una sola imagen (.arco-marco: tarjeta de papel azul marino calado, con el papel incluido) y encima el
@@ -184,7 +184,7 @@ a:focus-visible, button:focus-visible, .gate:focus-visible { outline: 3px solid 
 .festejado { display: flex; flex-direction: column; align-items: center; gap: .26em; }
 /* las fotos son recortes con aire alrededor (profile1: 16% arriba y 17% abajo): márgenes negativos para acercarlas al texto */
 .fest-foto { display: block; width: 70cqw; height: auto; margin: -11cqw 0 -10cqw; }
-.fest-foto.aylin { width: 60cqw; margin: 0 0 .5cqw; }
+.fest-foto.fest-foto-b { width: 60cqw; margin: 0 0 .5cqw; }
 .festejado .t-cap { margin-top: .1em; }
 .festejado.familia { gap: .12em; }
 .festejado.familia .t-cap { margin-top: .5em; }
@@ -215,7 +215,7 @@ a:focus-visible, button:focus-visible, .gate:focus-visible { outline: 3px solid 
   .g2 .t-y { font-size: clamp(23px, 8.6cqw, 54px); }
   .g2 .nom-2 { font-size: clamp(14px, 5.3cqw, 26px); }
   .fest-foto { width: 40cqw; margin: -6cqw 0 -5.5cqw; }
-  .fest-foto.aylin { width: 35cqw; margin: 0 0 .3cqw; }
+  .fest-foto.fest-foto-b { width: 35cqw; margin: 0 0 .3cqw; }
 }
 /* ───────── Marcos festoneados (borde de encaje) ───────── */
 .tw { width: min(88vw, 380px); margin: 40px auto 0; filter: drop-shadow(0 8px 12px rgba(31, 64, 163, .16)); }
@@ -413,8 +413,10 @@ a:focus-visible, button:focus-visible, .gate:focus-visible { outline: 3px solid 
   box-shadow: 0 10px 26px rgba(22, 42, 116, .4); transition: transform .45s cubic-bezier(.2, .8, .2, 1);
 }
 .float-btn.is-visible { transform: translate(-50%, 0); }
+#ubicaciones { scroll-margin-top: 38px; }   /* la tarjeta sube ~26 px al revelarse: así queda a unos 12 px del borde de la pantalla */
 
 /* ───────── Entrada (sobre) ───────── */
+.hoy .gate { display: none; }                     /* el día del evento no hay sobre (ver el <script> del <head> en index.html) */
 .gate {
   position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(#8FB1E2 0%, #B5CAEA 50%, #D8E4F6 100%); color: var(--marino);

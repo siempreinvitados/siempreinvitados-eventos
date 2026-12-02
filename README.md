@@ -1,21 +1,43 @@
 # Siempre Invitados — sitio de invitaciones
 
-Repo con varias invitaciones web (una por carpeta, ej. `mi-bautizo/miguel-sebastian/`,
-`eventos/maestria/`) más un panel de administración en `admin/`. Es un
-sitio 100% estático: `wrangler.toml` (`[assets] directory = "."`) le
-dice a Cloudflare que sirva todo el repo tal cual, sin build. Cualquier
-archivo que commiteas queda disponible en esa misma ruta en producción
-— no hace falta configurar nada extra para que un archivo nuevo se
-despliegue.
+Repo con varias invitaciones web (una por carpeta, ej. `public/eventos/ivan-aylin/`)
+más un panel de administración en `public/admin/`. Es un sitio 100% estático:
+`wrangler.toml` (`[assets] directory = "./public"`) le dice a Cloudflare que sirva
+**solo la carpeta `public/`**, tal cual y sin build. Lo que está dentro de `public/` y llega a
+`main` se publica en esa misma ruta (sin el prefijo `public/`: `public/eventos/ivan-aylin/`
+queda en `/eventos/ivan-aylin/`); lo que está fuera, no.
 
-## Conector genérico de Firebase (`shared/firebase-connect.js`)
+## Estructura y ciclo de una invitación
+
+| Carpeta | Qué es | ¿Se publica? |
+|---|---|---|
+| `public/` | Todo lo que está en línea: portada (`index.html`), `admin/`, `shared/` y cada invitación (`public/eventos/<nombre>/`) | **Sí** |
+| `templates/` | Plantillas para armar invitaciones nuevas (con nombres inventados y sin fotos ni música reales) | No |
+| `borradores/` | Invitaciones en preparación y el material de trabajo de las publicadas (README, prompts, scripts de imágenes, originales pesados) | No |
+| `archivo/` | Invitaciones que ya pasaron: se conservan, no se sirven | No |
+
+1. **Preparar:** copiar una plantilla de `templates/` a `borradores/<familia>/` y editarla (fotos, música,
+   textos, datos de `invitacion.js`).
+2. **Publicar:** mover la carpeta a `public/eventos/<nombre>/`, poner su
+   id en `invitacion.js` (`INVITACION.id`), agregar al `<head>` los 4 `<script>` de Firebase (ver
+   "Cómo conectar un proyecto nuevo") y crear `invitations/<id>/{nombre,fecha,url,password}` en la
+   consola de Firebase. El material de trabajo (README, prompts, herramientas, originales) se queda en
+   `borradores/<familia>/`.
+3. **Archivar** cuando pasa el evento: mover la carpeta a `archivo/` con la misma estructura
+   (`archivo/mi-bautizo/<familia>/`). Dejan de servirse; sus links darán 404 (`public/404.html`). Los datos
+   de Firebase (`invitations/<id>`) no se borran solos.
+
+Ver en local: `python3 -m http.server 8123 -d public` sirve lo publicado (`/`, `/admin/`, las invitaciones);
+sin `-d public`, desde la raíz del repo, también se ven `templates/` y `borradores/`.
+
+## Conector genérico de Firebase (`public/shared/firebase-connect.js`)
 
 ### En pocas palabras
 
 Cada invitación puede llevar un contador de "cuántas personas abrieron
 este link". Ese contador vive en Firebase. En vez de que cada
 invitación nueva reinvente el mismo pedazo de código para conectarse a
-Firebase, hay un solo archivo compartido (`shared/firebase-connect.js`)
+Firebase, hay un solo archivo compartido (`public/shared/firebase-connect.js`)
 que ya sabe conectarse y cuenta la visita con una sola función.
 
 Si Firebase no está disponible por lo que sea (config no cargó, CDN
@@ -26,7 +48,7 @@ no se cuenta esa visita.
 
 Dos archivos separados, cada uno con un trabajo distinto:
 
-1. **`shared/firebase-config.js`** — las credenciales reales del
+1. **`public/shared/firebase-config.js`** — las credenciales reales del
    proyecto de Firebase ("siempre-invitados"). **No está en git** (ver
    `.gitignore`); en producción lo genera el *build command* configurado
    en el proyecto de Cloudflare (Workers & Pages → el proyecto
@@ -36,31 +58,32 @@ Dos archivos separados, cada uno con un trabajo distinto:
    deploy:
 
    ```bash
-   mkdir -p shared && printf 'window.firebaseConfig = {\n  apiKey: "%s",\n  authDomain: "%s",\n  databaseURL: "%s",\n  projectId: "%s",\n  storageBucket: "%s",\n  messagingSenderId: "%s",\n  appId: "%s",\n  measurementId: "%s",\n};\n' "$FIREBASE_API_KEY" "$FIREBASE_AUTH_DOMAIN" "$FIREBASE_DATABASE_URL" "$FIREBASE_PROJECT_ID" "$FIREBASE_STORAGE_BUCKET" "$FIREBASE_MESSAGING_SENDER_ID" "$FIREBASE_APP_ID" "$FIREBASE_MEASUREMENT_ID" > shared/firebase-config.js
+   mkdir -p public/shared && printf 'window.firebaseConfig = {\n  apiKey: "%s",\n  authDomain: "%s",\n  databaseURL: "%s",\n  projectId: "%s",\n  storageBucket: "%s",\n  messagingSenderId: "%s",\n  appId: "%s",\n  measurementId: "%s",\n};\n' "$FIREBASE_API_KEY" "$FIREBASE_AUTH_DOMAIN" "$FIREBASE_DATABASE_URL" "$FIREBASE_PROJECT_ID" "$FIREBASE_STORAGE_BUCKET" "$FIREBASE_MESSAGING_SENDER_ID" "$FIREBASE_APP_ID" "$FIREBASE_MEASUREMENT_ID" > public/shared/firebase-config.js
    ```
 
-   (Antes vivía en `mi-bautizo/shared/firebase-config.js` — históricamente
-   bautizo fue la primera invitación con Firebase. Se movió a la raíz al
-   generalizar el conector, y el build command de Cloudflare se
-   actualizó junto con esto. Antes de eso, un workflow de GitHub Actions
+   (Antes vivía en `mi-bautizo/shared/firebase-config.js` y después en `shared/`
+   de la raíz; con la carpeta `public/` pasó a `public/shared/`. La URL que
+   usan las páginas sigue siendo `/shared/firebase-config.js`. Antes de eso, un workflow de GitHub Actions
    —`​.github/workflows/deploy.yml`, borrado en el commit `0ada4bd`—
    hacía este mismo paso desde GitHub Secrets; se dejó de usar cuando se
    conectó Cloudflare directo al repo.)
 
    Define un solo global: `window.firebaseConfig = {...}`.
 
-   ⚠️ **Checklist para que este cambio de ruta no rompa nada al
+   ⚠️ **Checklist para que el cambio a `public/` no rompa nada al
    desplegar:** (1) actualizar el build command en el dashboard de
-   Cloudflare a la versión de arriba (escribe en `shared/`, ya no en
-   `mi-bautizo/shared/`) — guardarlo ahí no dispara un deploy por sí
-   solo; (2) recién después, hacer push a `main` con los cambios de este
-   repo (que ya apuntan todos a `/shared/firebase-config.js`), para que
-   el build actualizado y el código actualizado lleguen juntos en el
-   mismo deploy. Si se hace al revés (push antes que el build command),
-   bautizo y admin se quedan sin Firebase hasta que se actualice el
-   build command.
+   Cloudflare a la versión de arriba (escribe en `public/shared/`) —
+   guardarlo ahí no dispara un deploy por sí solo, y mientras el sitio siga
+   sirviendo `.` (la versión anterior) el archivo nuevo no se vería; por eso,
+   para el primer deploy, haz que el comando escriba **en los dos lugares**
+   (`shared/` y `public/shared/`) y quita el viejo cuando todo funcione;
+   (2) hacer push a `main`. Si el comando de build también escribe el config
+   legacy del panel (`mi-bautizo/shared/firebase-config.legacy.js`, que carga
+   `public/admin/index.html`), ahora debe escribirlo en
+   `public/mi-bautizo/shared/`. Sin los configs, las invitaciones y el panel se
+   quedan sin Firebase.
 
-2. **`shared/firebase-connect.js`** (el módulo genérico, nuevo, sí está
+2. **`public/shared/firebase-connect.js`** (el módulo genérico, nuevo, sí está
    en git) — toma ese `window.firebaseConfig`, inicializa Firebase una
    sola vez, y expone:
 
@@ -93,7 +116,7 @@ qué tan anidada esté tu carpeta.
 
 Si tu script principal va al final del `<body>`, asegúrate de que
 también tenga `defer` (si no, puede ejecutarse *antes* de que
-`shared/firebase-connect.js` termine de cargar):
+`public/shared/firebase-connect.js` termine de cargar):
 
 ```html
 <script src="script.js" defer></script>
@@ -114,11 +137,12 @@ archivo de configuración para que esto se despliegue.
 
 | Id | Proyecto | Usa el conector genérico |
 |---|---|---|
-| `5vu4o` | `mi-bautizo/miguel-sebastian` | No — tiene su propio bloque en `app.js` (ver abajo) |
-| `we6wn` | `eventos/maestria` | Sí |
-| `7ehgw` | `mi-bautizo/ivan-aylin` | Parcial — `invitacion.js` usa `SIFirebase.trackVisit` y `SIFirebase.db` (visitas y confirmaciones) |
+| `5vu4o` | `archivo/mi-bautizo/miguel-sebastian` (archivada) | No — tiene su propio bloque en `app.js` (ver abajo) |
+| `we6wn` | `archivo/eventos/maestria` (archivada) | Sí |
+| `6y72u` | `archivo/eventos/boda/boda_emyo` (archivada) | Sí |
+| `7ehgw` | `public/eventos/ivan-aylin` (en línea) | Parcial — `invitacion.js` usa `SIFirebase.trackVisit` y `SIFirebase.db` (visitas y confirmaciones) |
 
-### Por qué `mi-bautizo/miguel-sebastian` no usa este módulo
+### Por qué `miguel-sebastian` (hoy en `archivo/`) no usaba este módulo
 
 Esa invitación ya está en producción con visitantes reales. Su
 `app.js` mezcla el contador de visitas con todo el flujo de RSVP

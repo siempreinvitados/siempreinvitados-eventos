@@ -87,7 +87,7 @@
   <circle cx="50" cy="50" r="33.6" fill="none" stroke="#FFF1C9" stroke-opacity=".6" stroke-width=".8"/>
   <g transform="translate(.9 1)" fill="#8A6428" fill-opacity=".75"><path d="M46.5 24h7v14h12v7h-12v18h-7V45h-12v-7h12Z"/></g>
   <path d="M46.5 24h7v14h12v7h-12v18h-7V45h-12v-7h12Z" fill="#F6DFA2"/>
-  <text x="50" y="78" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="11" letter-spacing="1" fill="#6B4A14">I · A</text>
+  <text x="50" y="78" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="11" letter-spacing="1" fill="#6B4A14">L · V</text>
 </svg>`;
 
   /* ───────────────────────── Sobre ───────────────────────── */

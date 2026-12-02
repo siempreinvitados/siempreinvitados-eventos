@@ -8,15 +8,14 @@
    EDITA AQUÍ los datos del evento.
    ══════════════════════════════════════════════════════════════ */
 const INVITACION = {
-  /* Id en Firebase (invitations/{id}/...): visitas y confirmaciones. null =
-     template: NO escribe en Firebase, solo guarda la confirmación en este
-     navegador. Al publicar, poner el id (para esta familia: '7ehgw') y
+  /* Id en Firebase (invitations/{id}/...): visitas y confirmaciones. null = template: NO escribe en
+     Firebase, solo guarda la confirmación en el navegador de quien confirma. Al publicar, poner el id y
      descomentar los 4 <script> de Firebase en index.html. */
   id: null,
   /* Primer evento del día: lo usan la cuenta regresiva y el calendario */
   fecha: '2027-01-09T12:00:00-06:00',
-  titulo: 'Bautizo de Iván Jesús y presentación de Aylin',
-  lugar: 'Parroquia de Nuestra Señora del Rosario',
+  titulo: 'Bautizo de Leonardo y presentación de Valeria',
+  lugar: 'Parroquia de San José',
   /* Fotos de la galería (se apilan una sobre otra, en orden). `pos` es hacia
      dónde se encuadra la foto en el marco vertical (object-position: "x y"):
      sirve para que no se corten las caras en fotos altas. Las fotos van en WebP
@@ -113,7 +112,7 @@ const INVITACION = {
           'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-        a.download = 'bautizo-ivan-jesus-presentacion-aylin.ics';
+        a.download = 'bautizo-leonardo-presentacion-valeria.ics';
         document.body.appendChild(a); a.click(); a.remove();
       }
       closeModal($('calModal'));

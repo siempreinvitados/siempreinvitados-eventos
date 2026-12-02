@@ -32,7 +32,7 @@ cambia los textos de `index.html` y los datos de `invitacion.js`.
 | Colores del papel picado | arriba de `script.js` |
 
 `shared/` (estilos, dibujos y GSAP en `vendor/`) es una copia de `templates/cielito-lindo/shared/`: la carpeta es
-autosuficiente y se puede copiar a `mi-bautizo/<familia>/` sin más. Todas las rutas son relativas, salvo los
+autosuficiente y se puede copiar a `borradores/<familia>/` sin más (y mover a `public/eventos/<nombre>/` al publicar). Todas las rutas son relativas, salvo los
 scripts de Firebase (`/shared/firebase-connect.js`), que viven en la raíz del repo.
 
 ## Probarlo

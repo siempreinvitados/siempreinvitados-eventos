@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bautizo de Iván Jesús y presentación de Aylin · demo</title>
-  <meta name="description" content="Te invitamos al bautizo de Iván Jesús y a la presentación de Aylin, el sábado 9 de enero de 2027.">
+  <!-- Día del evento (AAAA-MM-DD, hora del dispositivo). Ese día no se muestra el sobre: la invitación abre directo
+       y la portada lleva el botón "Ver ubicaciones". Va aquí, antes de pintar, para que el sobre no parpadee.
+       Con ?hoy en la dirección se simula ese día. -->
+  <script>
+    var EVENT_DAY = '2027-01-09';
+    if (/[?&]hoy(&|=|$)/.test(location.search) || new Date().toLocaleDateString('en-CA') === EVENT_DAY) document.documentElement.classList.add('hoy');
+  </script>
+  <title>Bautizo de Leonardo y presentación de Valeria</title>
+  <meta name="description" content="Te invitamos al bautizo de Leonardo y a la presentación de Valeria, el sábado 9 de enero de 2027.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#9DB9E3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +19,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <!-- Firebase (confirmaciones y contador de visitas). Desactivado en el template para no escribir en
+       producción al probarlo. Al publicar: descomenta estas 4 líneas y pon el id en invitacion.js
+       (INVITACION.id). Ver README.md de la raíz. Los scripts de la página llevan defer para correr después del conector.
+  <script src="/shared/firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
+  <script src="/shared/firebase-connect.js" defer></script>
+  -->
   <noscript><style>.gate { display: none; }</style></noscript>
 </head>
 <body>
@@ -67,7 +82,7 @@
     <section class="portada" id="portada">
       <div class="nubes" data-nubes="8" aria-hidden="true"></div>
       <div class="picado-top" data-picado="crema" aria-hidden="true"></div>
-      <h1 class="sr-only">Bautizo de Iván Jesús y presentación de Aylin</h1>
+      <h1 class="sr-only">Bautizo de Leonardo y presentación de Valeria</h1>
 
       <div class="cascada">
         <article class="arco-g g1">
@@ -76,10 +91,10 @@
             <p class="t-peq">Acompáñanos a celebrar</p>
             <span class="orn-linea" aria-hidden="true"></span>
             <p class="t-peq">el bautizo de</p>
-            <p class="t-nom oro" style="--dly:.4s">Iván Jesús</p>
+            <p class="t-nom oro" style="--dly:.4s">Leonardo</p>
             <p class="t-y" aria-hidden="true">y</p>
             <p class="t-peq">la presentación de</p>
-            <p class="t-nom oro" style="--dly:2.2s">Aylin</p>
+            <p class="t-nom oro" style="--dly:2.2s">Valeria</p>
             <p class="t-peq fecha-arco">Sábado 9 de enero de 2027</p>
           </div>
         </article>
@@ -92,27 +107,27 @@
           </picture>
           <div class="arco-texto">
             <div class="festejado rev">
-              <img class="fest-foto" src="resources/profile/profile1.webp" alt="Iván Jesús" width="625" height="638">
+              <img class="fest-foto" src="resources/profile/profile1.webp" alt="Leonardo" width="625" height="638">
               <p class="t-peq">De nuestro hijo</p>
-              <h2 class="t-nom oro-osc" style="--dly:1.2s">Iván Jesús</h2>
-              <p class="t-cap">Gómez Calderón</p>
+              <h2 class="t-nom oro-osc" style="--dly:1.2s">Leonardo</h2>
+              <p class="t-cap">Herrera Salazar</p>
               <p class="t-peq">recibirá el sacramento<br>del bautismo</p>
             </div>
             <p class="t-y rev" aria-hidden="true">y</p>
             <div class="festejado rev">
-              <img class="fest-foto aylin" src="resources/profile/profile2.webp" alt="Aylin" width="839" height="590">
+              <img class="fest-foto fest-foto-b" src="resources/profile/profile2.webp" alt="Valeria" width="839" height="590">
               <p class="t-peq">De nuestra hija</p>
-              <h2 class="t-nom oro-osc" style="--dly:3s">Aylin</h2>
-              <p class="t-cap">Gómez Calderón</p>
+              <h2 class="t-nom oro-osc" style="--dly:3s">Valeria</h2>
+              <p class="t-cap">Herrera Salazar</p>
               <p class="t-peq">será presentada<br>ante Dios</p>
             </div>
             <span class="orn-linea rev" aria-hidden="true"></span>
             <div class="festejado familia rev">
               <p class="t-cap">Sus papás</p>
-              <p class="nom-2">Jaqueline Calderón Fragoso</p>
-              <p class="nom-2">Iván Jesús Gómez León</p>
+              <p class="nom-2">Fernanda Salazar Cruz</p>
+              <p class="nom-2">Jorge Herrera Díaz</p>
               <p class="t-cap">Su padrino</p>
-              <p class="nom-2">Heladio Calderón Fragoso</p>
+              <p class="nom-2">Alejandro Salazar Cruz</p>
             </div>
           </div>
         </article>
@@ -123,7 +138,7 @@
     <section class="sec" id="gracias">
       <div class="picado-sep" data-picado="crema" data-offset="3" aria-hidden="true"></div>
       <h2 class="titulo rev">Con el corazón agradecido</h2>
-      <p class="oracion rev">Señor, hoy venimos ante tu presencia con el corazón lleno de gratitud para presentarte a nuestra pequeña <span class="nombre-oro oro-osc" style="--dly:.6s">Aylin</span>. Encomendar su vida a tu cuidado, mientras celebramos el bautizo de nuestro hijo <span class="nombre-oro oro-osc" style="--dly:2.4s">Iván Jesús</span> para que reciba la luz de tu amor y la gracia de ser tu hijo.</p>
+      <p class="oracion rev">Señor, hoy venimos ante tu presencia con el corazón lleno de gratitud para presentarte a nuestra pequeña <span class="nombre-oro oro-osc" style="--dly:.6s">Valeria</span>. Encomendar su vida a tu cuidado, mientras celebramos el bautizo de nuestro hijo <span class="nombre-oro oro-osc" style="--dly:2.4s">Leonardo</span> para que reciba la luz de tu amor y la gracia de ser tu hijo.</p>
       <p class="oracion rev">Protégelos siempre, guíalos por el camino del bien y llénalos de paz y salud todos los días de su vida. <span class="amen">Amén.</span></p>
     </section>
 
@@ -139,14 +154,14 @@
         </div>
       </div>
 
-      <div class="tw rev">
+      <div class="tw rev" id="ubicaciones">
         <article class="feston lugar">
           <span class="icono" data-icono="parroquia" aria-hidden="true"></span>
           <h2 class="lugar-t">Ceremonia</h2>
           <p class="hora">12:00 h</p>
           <p class="nota">Misa de bautizo y presentación</p>
-          <p class="sede">Parroquia de Nuestra Señora del Rosario</p>
-          <a class="boton" href="https://maps.app.goo.gl/BRTN83MLCgF3wdPj7" target="_blank" rel="noopener noreferrer"><span class="icono-b" data-icono="ubicacion" aria-hidden="true"></span>Cómo llegar</a>
+          <p class="sede">Parroquia de San José</p>
+          <a class="boton" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"><span class="icono-b" data-icono="ubicacion" aria-hidden="true"></span>Cómo llegar</a>
         </article>
       </div>
 
@@ -155,9 +170,9 @@
           <span class="icono" data-icono="casa" aria-hidden="true"></span>
           <h2 class="lugar-t">Recepción</h2>
           <p class="nota">Al terminar la ceremonia religiosa los esperamos en</p>
-          <p class="sede">Casa de nuestros abuelitos</p>
-          <p class="sede-2">San Pedro Huixotitla</p>
-          <a class="boton" href="https://maps.app.goo.gl/t5ysgLmegZzngT486" target="_blank" rel="noopener noreferrer"><span class="icono-b" data-icono="ubicacion" aria-hidden="true"></span>Cómo llegar</a>
+          <p class="sede">Salón Jardín del Sol</p>
+          <p class="sede-2">Colonia Centro</p>
+          <a class="boton" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"><span class="icono-b" data-icono="ubicacion" aria-hidden="true"></span>Cómo llegar</a>
         </article>
       </div>
     </section>
@@ -196,7 +211,7 @@
       <div class="tw rev">
         <article class="feston tallas-card">
           <div class="talla">
-            <h3 class="talla-nombre oro-osc" style="--dly:.8s">Iván Jesús</h3>
+            <h3 class="talla-nombre oro-osc" style="--dly:.8s">Leonardo</h3>
             <dl>
               <div>
                 <span class="talla-ico" data-icono="ropa" aria-hidden="true"></span>
@@ -214,7 +229,7 @@
           <span class="floron" aria-hidden="true"></span>
 
           <div class="talla">
-            <h3 class="talla-nombre oro-osc" style="--dly:2.6s">Aylin</h3>
+            <h3 class="talla-nombre oro-osc" style="--dly:2.6s">Valeria</h3>
             <dl>
               <div>
                 <span class="talla-ico" data-icono="ropa" aria-hidden="true"></span>
@@ -313,7 +328,7 @@
         <article class="feston feston-marino cierre">
           <p class="farewell">¡Los esperamos!</p>
           <span class="orn-linea" aria-hidden="true"></span>
-          <p class="firma">Familia<br>Gómez Calderón</p>
+          <p class="firma">Familia<br>Herrera Salazar</p>
         </article>
       </div>
       <p class="promo">¿Quieres una invitación así para tu evento? <button class="promo-link" type="button" id="contactOpen">Contáctame</button></p>
@@ -347,10 +362,10 @@
   <!-- Botón flotante: confirmar sin tener que bajar hasta el final -->
   <a class="float-btn" id="floatBtn" href="#rsvp">Confirmar asistencia</a>
 
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="arte.js"></script>
-  <script src="invitacion.js"></script>
-  <script src="script.js"></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="arte.js" defer></script>
+  <script src="invitacion.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

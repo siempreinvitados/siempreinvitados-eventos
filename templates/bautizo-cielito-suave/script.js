@@ -1,12 +1,13 @@
 /* Template "Cielito suave" · parte visual: apertura del sobre, música y entradas de cada escena.
    El dibujo (papel picado, nubes, arcos, sobre) está en arte.js. */
 
-/* Música: resources/music.m4a (AAC en M4A, suena en todos los celulares; se repite en bucle).
-   Si el archivo no existe la invitación funciona igual, sin sonido. Con MUSICA = null no hay
-   aviso de sonido ni botón, y el sobre abre solo a 1 s. */
-const MUSICA = 'resources/music.m4a';
+/* Música: el template NO trae pista. Para ponerla, copia tu archivo a resources/music.m4a (AAC en M4A, suena en
+   todos los celulares; se repite en bucle) y cambia la línea de abajo por MUSICA = 'resources/music.m4a'.
+   Con MUSICA = null no hay aviso de sonido ni botón, y el sobre abre solo a 1 s. */
+const MUSICA = null;
 const INTRO_ESPERA = 4;   // segundos que espera el sobre antes de abrir solo
-const EVENT_DAY = '2027-01-09';   // el día del evento el botón flotante lleva a horarios y ubicaciones
+/* El día del evento (EVENT_DAY, en el <head> de index.html) no se muestra el sobre: la invitación abre directo y
+   un botón al centro, abajo, dice "Ver ubicaciones" y lleva a las ubicaciones. ?hoy simula ese día. */
 
 (function () {
   'use strict';
@@ -17,28 +18,27 @@ const EVENT_DAY = '2027-01-09';   // el día del evento el botón flotante lleva
   const btn = $('#musicBtn');
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-  /* ---- Modo "hoy es el día" (?hoy lo simula): el botón flotante lleva a horarios y ubicaciones ---- */
+  /* ---- Modo "hoy es el día": sin sobre, y el botón flotante ("Ver ubicaciones") visible desde la portada ---- */
   const floatBtn = $('#floatBtn');
   const rsvp = $('#rsvp');
   const contacto = $('.promo');
   const portada = $('#portada');
-  const hoy = new URLSearchParams(location.search).has('hoy') ||
-    new Date().toLocaleDateString('en-CA') === EVENT_DAY;
+  const hoy = document.documentElement.classList.contains('hoy');   // lo marca el <script> del <head>
   if (hoy) {
-    floatBtn.textContent = 'Ver horarios y ubicaciones';
-    floatBtn.href = '#evento';
+    floatBtn.textContent = 'Ver ubicaciones';
+    floatBtn.href = '#ubicaciones';
   }
 
   /* ---- Botón flotante: aparece al pasar la cascada de arcos y se esconde desde la confirmación
      hacia abajo (ya no hace falta, y taparía el enlace "Contáctame" del final). El día del evento
-     ("ver horarios") sigue visible, salvo cuando el enlace de contacto entra en la pantalla. ---- */
+     ("Ver ubicaciones") está visible desde la portada, salvo cuando el enlace de contacto entra en la pantalla. ---- */
   let raf = 0;
   const revisaFlotante = () => {
     raf = 0;
     const pasoPortada = portada.getBoundingClientRect().bottom < innerHeight * 0.5;
     const desdeRsvp = rsvp.getBoundingClientRect().top < innerHeight * 0.8;   // en la confirmación o más abajo
     const sobreContacto = !!contacto && contacto.getBoundingClientRect().top < innerHeight - 8;
-    floatBtn.classList.toggle('is-visible', pasoPortada && (hoy ? !sobreContacto : !desdeRsvp));
+    floatBtn.classList.toggle('is-visible', hoy ? !sobreContacto : (pasoPortada && !desdeRsvp));
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(revisaFlotante); }, { passive: true });
 
@@ -121,49 +121,56 @@ const EVENT_DAY = '2027-01-09';   // el día del evento el botón flotante lleva
     .from('.g1', { opacity: 0, x: 90, duration: 1.4 }, 0.55)
     .from('.g1 .arco-texto > *', { opacity: 0, y: 10, duration: 0.8, stagger: 0.12 }, 1.4);
 
-  /* ---- Apertura del sobre ----
-     El sello se parte, la solapa se voltea, las dos polaroids (escondidas dentro del sobre) suben y todo se desvanece. */
-  let abierto = false;
-  function abrir(conSonido) {
-    if (abierto) return;
-    abierto = true;
-    if (conSonido) startMusic();   // dentro del gesto del toque
-    document.body.style.overflow = '';
-    gate.classList.add('is-opening');
-    const solapa = $('.solapa');
-    const alto = $('.sobre').getBoundingClientRect().height;
-    gsap.timeline({ onComplete: () => { gate.remove(); ScrollTrigger.refresh(); } })
-      .to('.gate-linea, .gate-cta', { opacity: 0, duration: 0.4 }, 0)
-      .to('.sello .izq', { x: '-60%', y: '45%', rotation: -18, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0)
-      .to('.sello .der', { x: '60%', y: '45%', rotation: 18, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0)
-      .to(solapa, { scaleY: 0, duration: 0.32, ease: 'power2.in' }, 0.3)
-      .call(() => { solapa.classList.add('abierta'); solapa.style.zIndex = 0; }, null, 0.62)
-      .to(solapa, { scaleY: -1, duration: 0.4, ease: 'power2.out' }, 0.62)
-      .to('.polaroid.p1', { y: -alto * 0.62, rotation: -8, duration: 1.05, ease: 'power3.out' }, 0.7)
-      .to('.polaroid.p2', { y: -alto * 0.58, rotation: 7, duration: 1.05, ease: 'power3.out' }, 0.82)
-      .to(gate, { opacity: 0, duration: 0.9, ease: 'power1.inOut' }, 1.8)
-      .call(() => entra.play(), null, 1.95)
-      .call(muestraBoton, null, 2.65);
+  /* ---- El día del evento: sin sobre. La portada entra directo y el botón "Ver ubicaciones" aparece al poco rato ---- */
+  if (hoy) {
+    if (gate) gate.remove();
+    entra.play();
+    gsap.delayedCall(1.2, () => { muestraBoton(); revisaFlotante(); });
+  } else {
+    /* ---- Apertura del sobre ----
+       El sello se parte, la solapa se voltea, las dos polaroids (escondidas dentro del sobre) suben y todo se desvanece. */
+    let abierto = false;
+    function abrir(conSonido) {
+      if (abierto) return;
+      abierto = true;
+      if (conSonido) startMusic();   // dentro del gesto del toque
+      document.body.style.overflow = '';
+      gate.classList.add('is-opening');
+      const solapa = $('.solapa');
+      const alto = $('.sobre').getBoundingClientRect().height;
+      gsap.timeline({ onComplete: () => { gate.remove(); ScrollTrigger.refresh(); } })
+        .to('.gate-linea, .gate-cta', { opacity: 0, duration: 0.4 }, 0)
+        .to('.sello .izq', { x: '-60%', y: '45%', rotation: -18, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0)
+        .to('.sello .der', { x: '60%', y: '45%', rotation: 18, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0)
+        .to(solapa, { scaleY: 0, duration: 0.32, ease: 'power2.in' }, 0.3)
+        .call(() => { solapa.classList.add('abierta'); solapa.style.zIndex = 0; }, null, 0.62)
+        .to(solapa, { scaleY: -1, duration: 0.4, ease: 'power2.out' }, 0.62)
+        .to('.polaroid.p1', { y: -alto * 0.62, rotation: -8, duration: 1.05, ease: 'power3.out' }, 0.7)
+        .to('.polaroid.p2', { y: -alto * 0.58, rotation: 7, duration: 1.05, ease: 'power3.out' }, 0.82)
+        .to(gate, { opacity: 0, duration: 0.9, ease: 'power1.inOut' }, 1.8)
+        .call(() => entra.play(), null, 1.95)
+        .call(muestraBoton, null, 2.65);
+    }
+    if (!MUSICA) gate.classList.add('sin-musica');
+    gate.style.setProperty('--espera', (MUSICA ? INTRO_ESPERA : 1) + 's');
+    const cta = $('#gateCta');
+    if (cta && window.matchMedia('(pointer: fine)').matches) cta.textContent = 'Haz clic para ver y escuchar la invitación';
+    document.body.style.overflow = 'hidden';
+    gate.addEventListener('click', () => abrir(!!MUSICA));
+    gate.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(!!MUSICA); } });
+    // desliza, rueda o flecha: abre en silencio
+    const silencio = () => abrir(false);
+    gate.addEventListener('wheel', silencio, { passive: true });
+    addEventListener('keydown', (e) => { if (!abierto && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) silencio(); });
+    let t0y = null;
+    gate.addEventListener('touchstart', (e) => { t0y = e.touches[0].clientY; }, { passive: true });
+    gate.addEventListener('touchmove', (e) => { if (t0y !== null && Math.abs(e.touches[0].clientY - t0y) > 24) silencio(); }, { passive: true });
+    gsap.delayedCall(MUSICA ? INTRO_ESPERA : 1, silencio);
   }
-  if (!MUSICA) gate.classList.add('sin-musica');
-  gate.style.setProperty('--espera', (MUSICA ? INTRO_ESPERA : 1) + 's');
-  const cta = $('#gateCta');
-  if (cta && window.matchMedia('(pointer: fine)').matches) cta.textContent = 'Haz clic para ver y escuchar la invitación';
-  document.body.style.overflow = 'hidden';
-  gate.addEventListener('click', () => abrir(!!MUSICA));
-  gate.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(!!MUSICA); } });
-  // desliza, rueda o flecha: abre en silencio
-  const silencio = () => abrir(false);
-  gate.addEventListener('wheel', silencio, { passive: true });
-  addEventListener('keydown', (e) => { if (!abierto && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) silencio(); });
-  let t0y = null;
-  gate.addEventListener('touchstart', (e) => { t0y = e.touches[0].clientY; }, { passive: true });
-  gate.addEventListener('touchmove', (e) => { if (t0y !== null && Math.abs(e.touches[0].clientY - t0y) > 24) silencio(); }, { passive: true });
-  gsap.delayedCall(MUSICA ? INTRO_ESPERA : 1, silencio);
 
   /* ---- Entradas por scroll ----
-     El arco largo (2) entra deslizándose desde la izquierda y, ya dentro, cada bloque (Iván Jesús, la "y",
-     Aylin, la familia) sube un poco al llegar a la pantalla, igual que el resto de la página. */
+     El arco largo (2) entra deslizándose desde la izquierda y, ya dentro, cada bloque (Leonardo, la "y",
+     Valeria, la familia) sube un poco al llegar a la pantalla, igual que el resto de la página. */
   ScrollTrigger.batch('.rev-x', {
     start: 'top 85%',
     once: true,

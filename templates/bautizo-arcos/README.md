@@ -118,7 +118,7 @@ ven hasta que existan) · papel y foil (texturas).
 
 ## Publicar
 
-- Copiar la carpeta a su lugar final (por ejemplo `mi-bautizo/<familia>/`); todas las rutas son relativas.
+- Copiar la carpeta a `borradores/<familia>/` para trabajarla y, al publicar, moverla a `public/eventos/<nombre>/` (ver el README de la raíz); todas las rutas son relativas.
 - Firebase (confirmaciones y visitas): descomentar los 4 `<script>` del `<head>`
   y poner el id en `invitacion.js` (`INVITACION.id`). Sin eso, la confirmación
   solo se guarda en el navegador de quien confirma.
