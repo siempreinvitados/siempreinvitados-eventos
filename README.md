@@ -116,6 +116,7 @@ archivo de configuración para que esto se despliegue.
 |---|---|---|
 | `5vu4o` | `mi-bautizo/miguel-sebastian` | No — tiene su propio bloque en `app.js` (ver abajo) |
 | `we6wn` | `eventos/maestria` | Sí |
+| `7ehgw` | `mi-bautizo/ivan-aylin` | Parcial — `invitacion.js` usa `SIFirebase.trackVisit` y `SIFirebase.db` (visitas y confirmaciones) |
 
 ### Por qué `mi-bautizo/miguel-sebastian` no usa este módulo
 

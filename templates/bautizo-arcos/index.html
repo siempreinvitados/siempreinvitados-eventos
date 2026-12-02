@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bautizo de Santiago y presentación de Camila</title>
+  <meta name="description" content="Te invitamos al bautizo de Santiago y a la presentación de Camila, el sábado 9 de enero de 2027.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0C34B8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase (confirmaciones y contador de visitas). Desactivado en el template
+       para no escribir en producción al probarlo. Al publicar: descomenta estas
+       4 líneas y pon el id en invitacion.js (INVITACION.id). Ver README.md de la
+       raíz ("Cómo conectar un proyecto nuevo").
+  <script src="/shared/firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
+  <script src="/shared/firebase-connect.js" defer></script>
+  -->
+</head>
+<body>
+
+  <!-- Degradado dorado compartido por los ornamentos en SVG (arte.js) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gOro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFF0B0"/><stop offset=".3" stop-color="#F6D56B"/>
+        <stop offset=".55" stop-color="#D9A526"/><stop offset=".78" stop-color="#F6D56B"/>
+        <stop offset="1" stop-color="#B8860B"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Apertura: un aviso discreto pide ajustar el volumen y tocar para ver y
+       escuchar la invitación. El toque abre y arranca la música (los navegadores
+       solo permiten sonido tras un toque). Si nadie toca, a los 4 s abre sola, en
+       silencio. Es un <button>: también abre con Enter o Espacio. -->
+  <button class="gate" id="gate" type="button">
+    <span class="gate-rayos" aria-hidden="true"></span>
+    <span class="chispas" data-n="26" data-evita=".gate-linea, .gate-cta" aria-hidden="true"></span>
+    <span class="gate-cuerpo">
+      <!-- Biblia abierta con rayos de luz y la paloma encima -->
+      <span class="gate-emblema" aria-hidden="true">
+        <span class="hero-biblia gate-biblia">
+          <span class="halo"></span>
+          <span class="luz"></span>
+          <span class="orn biblia-g" data-arte="biblia-luz" data-tono="oro"></span>
+        </span>
+        <span class="orn gate-paloma" data-arte="paloma-vuelo|paloma" data-tono="hueso"></span>
+      </span>
+      <span class="orn gate-floron" data-arte="floron" data-tono="oro" aria-hidden="true"></span>
+      <span class="gate-linea">Ajusta el volumen de tu dispositivo</span>
+      <span class="gate-cta" id="gateCta">Toca para ver y escuchar la invitación</span>
+      <span class="gate-timer" aria-hidden="true"></span>
+    </span>
+  </button>
+
+  <!-- Música: botón dorado chico en la esquina. Sonando, las barras se mueven;
+       tocarlo pausa; otra vez, continúa. (script.js; MUSICA = null lo quita) -->
+  <button class="musica" id="musicBtn" type="button" aria-label="Reproducir la música" hidden>
+    <span class="musica-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <main>
+
+    <!-- =====================================================================
+         PORTADA. Abre la presentación de Camila (azul rey); al hacer scroll sube,
+         desde abajo y con un borde difuminado, el bautizo de Santiago (hueso y dorado).
+         Cada escena es una composición de 2 o 3 arcos sobrepuestos y cortados
+         por el borde, como en el video de referencia (ver style.css).
+         ===================================================================== -->
+    <section class="portada" id="portada">
+      <div class="portada-stage">
+
+      <!-- ===== La presentación de Camila (azul rey): abre la invitación ===== -->
+      <article class="hero hero-a" aria-label="La presentación de Camila">
+        <span class="chispas" data-n="44" data-tono="mixto" data-grandes aria-hidden="true"></span>
+        <div class="comp">
+          <div class="arco a-fondo c-azul abs" style="--x:16%;--w:98%;--t:5%;--b:0">
+            <span class="orn rayos rayos-claro" data-arte="rayos" data-css data-tono="hueso" aria-hidden="true"></span>
+            <!-- los brillos del arco van arriba y abajo del bloque de texto: nunca encima del nombre -->
+            <span class="chispas arriba" data-n="9" data-tono="mixto" data-grandes aria-hidden="true"></span>
+            <span class="chispas abajo" data-n="40" data-tono="mixto" data-grandes aria-hidden="true"></span>
+            <div class="hero-txt" style="--sxr:14%">
+              <p class="kicker">Estás cordialmente invitado</p>
+              <p class="rol">a la presentación de</p>
+              <h1 class="nombre oro tipea">Camila</h1>
+              <p class="apellido">Ramírez Torres</p>
+            </div>
+            <!-- Biblia abierta con rayos de luz: la presentación ante Dios -->
+            <div class="hero-biblia" style="--px:51%;--py:46%" aria-hidden="true">
+              <span class="halo"></span>
+              <span class="luz"></span>
+              <span class="chispas biblia-chispas" data-n="16" data-tono="mixto" data-grandes></span>
+              <span class="orn biblia-g" data-arte="biblia-luz" data-tono="oro"></span>
+            </div>
+          </div>
+          <div class="arco a-medio c-oro abs" style="--x:-14%;--w:76%;--t:41%;--b:0">
+            <span class="orn patron" data-arte="arco-roseton|arco-encaje" data-tono="oro" aria-hidden="true"></span>
+            <span class="chispas" data-n="18" data-tono="oroF" aria-hidden="true"></span>
+            <figure class="foto" style="--l:18%;--r:0;--pw:128%"><img src="resources/profile/profile2.webp" alt="Camila" width="839" height="590" decoding="async" fetchpriority="high"></figure>
+          </div>
+          <span class="orn esquina esq-r" data-arte="esquina" data-tono="oro" aria-hidden="true"></span>
+        </div>
+      </article>
+
+      <!-- ===== El bautizo de Santiago (hueso y dorado): sube desde abajo ===== -->
+      <article class="hero hero-b" aria-label="El bautizo de Santiago">
+        <span class="chispas" data-n="36" data-tono="oroF" data-grandes aria-hidden="true"></span>
+        <div class="comp">
+          <div class="arco a-fondo c-marfil abs" style="--x:-14%;--w:98%;--t:9%;--b:0">
+            <span class="orn rayos rayos-oro" data-arte="rayos" data-css data-tono="oro" aria-hidden="true"></span>
+            <span class="chispas arriba" data-n="8" data-tono="oroF" data-grandes aria-hidden="true"></span>
+            <span class="chispas abajo" data-n="34" data-tono="oroF" data-grandes aria-hidden="true"></span>
+            <div class="hero-txt" style="--sx:14%">
+              <p class="kicker">También celebramos</p>
+              <p class="rol">el bautizo de</p>
+              <h2 class="nombre oro-osc tipea">Santiago</h2>
+              <p class="apellido">Ramírez Torres</p>
+            </div>
+            <span class="hero-paloma hero-paloma-b paloma-blanca" style="--px:15%;--py:45%" aria-hidden="true">
+              <span class="orn" data-arte="paloma-vuelo|paloma" data-tono="blanco"></span>
+            </span>
+          </div>
+          <div class="arco a-medio c-hueso abs" style="--x:38%;--w:76%;--t:44%;--b:0">
+            <span class="orn patron" data-arte="arco-roseton|arco-encaje" data-tono="oro" aria-hidden="true"></span>
+            <span class="chispas" data-n="18" data-tono="oroF" aria-hidden="true"></span>
+            <figure class="foto" style="--l:0;--r:18%;--pw:112%"><img src="resources/profile/profile1.webp" alt="Santiago" width="625" height="638" decoding="async"></figure>
+          </div>
+          <span class="orn esquina esq-l" data-arte="esquina" data-tono="oro" aria-hidden="true"></span>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Del resto de la invitación: páginas abiertas sobre fondo hueso fijo, con
+         mucho aire, separadores dorados finos y esquinas de encaje. El azul rey
+         aparece solo en tarjetas puntuales (fecha, confirmación y despedida).
+         ===================================================================== -->
+
+    <!-- ===== INVITACIÓN ===== -->
+    <section class="sec sec-hueso abierta inv" id="invitacion">
+      <!-- brillos por toda la pantalla, siempre fuera de las líneas de texto -->
+      <span class="chispas" data-n="80" data-tono="oroF" data-grandes data-evita=".kicker, .rol, .nombre-m, .etiqueta-o, .persona" aria-hidden="true"></span>
+      <span class="orn floron rev" data-arte="floron" data-tono="oro" aria-hidden="true"></span>
+      <div class="emblema">
+        <span class="orn olivo" data-arte="olivo" data-tono="oro" aria-hidden="true"></span>
+        <span class="orn cruz" data-arte="cruz" data-tono="oro" aria-hidden="true"></span>
+        <span class="orn paloma-l" data-arte="paloma" data-tono="oro" aria-hidden="true"></span>
+        <span class="orn paloma-r" data-arte="paloma" data-tono="oro" aria-hidden="true"></span>
+        <span class="orn angelito angelito-l" data-arte="angelito" data-tono="oscuro" aria-hidden="true"></span>
+        <span class="orn angelito angelito-r" data-arte="angelito" data-tono="oscuro" aria-hidden="true"></span>
+      </div>
+      <p class="kicker rev">Acompáñanos a celebrar</p>
+      <p class="rol rev">el bautizo de</p>
+      <p class="nombre-m oro-osc tipea" style="--dly:.4s">Santiago</p>
+      <p class="rol rev">y la presentación de</p>
+      <p class="nombre-m oro-osc tipea" style="--dly:2.6s">Camila</p>
+
+      <div class="padres rev">
+        <span class="orn floron floron-chico" data-arte="floron" data-tono="oro" aria-hidden="true"></span>
+        <p class="etiqueta-o">Sus papás</p>
+        <p class="persona">Mariana Torres Beltrán<br>y Carlos Ramírez Ortega</p>
+        <span class="orn floron floron-chico" data-arte="floron" data-tono="oro" aria-hidden="true"></span>
+        <p class="etiqueta-o">Su padrino</p>
+        <p class="persona">Ernesto Torres Beltrán</p>
+        <span class="orn vela vela-l" data-arte="vela" data-tono="oscuro" aria-hidden="true"></span>
+        <span class="orn vela vela-r" data-arte="vela" data-tono="oscuro" aria-hidden="true"></span>
+      </div>
+      <span class="orn concha rev" data-arte="concha" data-tono="oro" aria-hidden="true"></span>
+    </section>
+
+    <!-- ===== GRACIAS ===== -->
+    <section class="sec sec-hueso abierta gracias" id="gracias">
+      <span class="orn espiritu rev" data-arte="espiritu" data-tono="oro" aria-hidden="true"></span>
+      <span class="orn floron rev" data-arte="floron" data-tono="oro" aria-hidden="true"></span>
+      <h2 class="titulo rev">Con el corazón agradecido</h2>
+      <div class="gracias-lista">
+        <p class="rev"><span>A Dios</span>damos gracias por el don de la vida.</p>
+        <p class="rev"><span>A nuestros papás</span>por esperarnos con amor y recibirnos con alegría.</p>
+        <p class="rev"><span>A nuestro padrino</span>por guiarnos en el camino de la fe.</p>
+        <p class="rev"><span>Y a ti</span>por acompañarnos en este día tan importante.</p>
+      </div>
+      <div class="gracias-simbolos rev">
+        <span class="orn manos" data-arte="manos" data-tono="oscuro" aria-hidden="true"></span>
+        <span class="orn biblia" data-arte="biblia" data-tono="oscuro" aria-hidden="true"></span>
+      </div>
+      <span class="orn esquina esq-l" data-arte="esquina" data-tono="oro" aria-hidden="true"></span>
+      <span class="orn esquina esq-r" data-arte="esquina" data-tono="oro" aria-hidden="true"></span>
+    </section>
+
+    <!-- ===== FECHA Y LUGARES ===== -->
+    <section class="sec sec-hueso abierta evento" id="evento">
+      <article class="tarjeta rev">
+        <span class="chispas" data-n="12" aria-hidden="true"></span>
+        <p class="etiqueta">Sábado</p>
+        <p class="dia oro">9</p>
+        <p class="mes">de enero</p>
+        <p class="anio">2027</p>
+        <span class="orn esquina esq-l" data-arte="esquina" data-tono="oro" aria-hidden="true"></span>
+        <span class="orn esquina esq-r" data-arte="esquina" data-tono="oro" aria-hidden="true"></span>
+      </article>
+
+      <div class="lugares">
+        <section class="lugar rev">
+          <span class="orn icono" data-arte="iglesia" data-tono="oscuro" aria-hidden="true"></span>
+          <h3>Ceremonia</h3>
+          <p class="sitio">Parroquia de Nuestra Señora del Rosario</p>
+          <ul class="horas">
+            <li><b>12:00 h</b>Misa de bautizo y presentación</li>
+          </ul>
+          <a class="btn btn-azul" href="https://maps.app.goo.gl/BRTN83MLCgF3wdPj7" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        </section>
+        <section class="lugar rev">
+          <span class="orn icono" data-arte="brindis" data-tono="oscuro" aria-hidden="true"></span>
+          <h3>Recepción</h3>
+          <p class="nota">Al terminar la ceremonia religiosa los esperamos en</p>
+          <p class="sitio">Casa de nuestros abuelitos<br><small>San Pedro Huixotitla</small></p>
+          <a class="btn btn-azul" href="https://maps.app.goo.gl/t5ysgLmegZzngT486" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===== CUENTA REGRESIVA ===== -->
+    <section class="sec sec-hueso abierta cuenta" id="cuenta">
+      <span class="orn floron rev" data-arte="floron" data-tono="oro" aria-hidden="true"></span>
+      <h2 class="titulo rev">Faltan para el gran día</h2>
+      <div class="countdown rev" id="countdown" role="timer" aria-label="Tiempo que falta para el evento">
+        <div><span data-cd="d">00</span><small>días</small></div>
+        <div><span data-cd="h">00</span><small>horas</small></div>
+        <div><span data-cd="m">00</span><small>min</small></div>
+        <div><span data-cd="s">00</span><small>seg</small></div>
+      </div>
+      <button class="btn btn-azul rev" type="button" id="calOpen">Guardar en mi calendario</button>
+    </section>
+
+    <!-- ===== GALERÍA ===== -->
+    <section class="sec sec-hueso abierta galeria" id="galeria">
+      <h2 class="titulo rev">Nuestros momentos</h2>
+      <p class="sub rev">Cada día contigo es un regalo de Dios.</p>
+      <div class="gallery-wrap">
+        <div class="gallery" id="galleryGrid"></div>
+      </div>
+      <button class="btn-replay" type="button" id="galleryReplay">Ver otra vez</button>
+    </section>
+
+    <!-- ===== SUGERENCIA DE REGALOS (tallas y medidas; no es mesa de regalos) ===== -->
+    <section class="sec sec-hueso abierta regalo" id="regalo">
+      <span class="orn regalo-icono rev" data-arte="regalo" data-tono="oro" aria-hidden="true"></span>
+      <h2 class="titulo rev">Sugerencia de regalos</h2>
+      <p class="sub rev">Te recordamos nuestras tallas y medidas.</p>
+
+      <div class="tallas">
+        <article class="talla talla-hueso rev">
+          <h3 class="talla-nombre oro-osc">Santiago</h3>
+          <dl>
+            <div>
+              <span class="orn talla-ico" data-arte="ropa" data-tono="oscuro" aria-hidden="true"></span>
+              <dt>Talla de ropa</dt>
+              <dd>18 meses</dd>
+            </div>
+            <div>
+              <span class="orn talla-ico" data-arte="zapato" data-tono="oscuro" aria-hidden="true"></span>
+              <dt>Talla de zapatos</dt>
+              <dd>11</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="talla talla-azul rev">
+          <h3 class="talla-nombre oro">Camila</h3>
+          <dl>
+            <div>
+              <span class="orn talla-ico" data-arte="ropa" data-tono="oro" aria-hidden="true"></span>
+              <dt>Talla de ropa</dt>
+              <dd>4 años</dd>
+            </div>
+            <div>
+              <span class="orn talla-ico" data-arte="zapato" data-tono="oro" aria-hidden="true"></span>
+              <dt>Talla de zapatos</dt>
+              <dd>15</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CONFIRMACIÓN ===== -->
+    <section class="sec sec-hueso abierta rsvp" id="rsvp">
+      <span class="orn floron rev" data-arte="floron" data-tono="oro" aria-hidden="true"></span>
+      <h2 class="titulo rev">¿Nos acompañas?</h2>
+      <p class="sub rev">Confirma tu asistencia para que no falte un lugar para ti.</p>
+
+      <div class="rsvp-card rev">
+                <!-- Ya confirmó en este navegador -->
+                <div class="rsvp-done" id="rsvpAlready" hidden>
+                  <p class="rsvp-done-title">¡Ya confirmaste!</p>
+                  <p class="rsvp-done-sub" id="rsvpAlreadyDetail"></p>
+                  <button class="btn btn-oro" type="button" id="rsvpEdit" hidden>Editar confirmación</button>
+                </div>
+        
+                <div class="rsvp-stepper" id="rsvpStepper">
+                  <!-- Paso 1: ¿asiste? -->
+                  <div class="rsvp-step is-active" id="step0">
+                    <p class="rsvp-hint">Por favor confirma tu asistencia</p>
+                    <div class="attend">
+                      <button class="attend-option" type="button" data-attend="si" aria-pressed="false">
+                        <strong>Sí asistiré</strong><span>¡Allá estaré!</span>
+                      </button>
+                      <button class="attend-option" type="button" data-attend="no" aria-pressed="false">
+                        <strong>No podré ir</strong><span>Lo siento mucho</span>
+                      </button>
+                    </div>
+                    <div class="step-btns">
+                      <button class="btn btn-oro" type="button" id="rsvpNext0" data-go="1" hidden>Continuar</button>
+                    </div>
+                  </div>
+        
+                  <!-- Paso 2: nombre y personas -->
+                  <div class="rsvp-step" id="step1">
+                    <div class="field">
+                      <label class="field-label" for="rsvpName">Nombre o familia</label>
+                      <input class="field-input" type="text" id="rsvpName" placeholder="Tu nombre o el de tu familia" autocomplete="name">
+                      <label class="anon"><input type="checkbox" id="rsvpAnon"> <span>Prefiero ser anónimo(a)</span></label>
+                    </div>
+                    <div class="field" id="guestGroup">
+                      <span class="field-label" id="guestLabel">¿Cuántos serán?</span>
+                      <div class="counter" role="group" aria-labelledby="guestLabel">
+                        <button class="counter-btn" type="button" data-guests="-1" aria-label="Una persona menos">−</button>
+                        <span class="counter-num" id="guestNum" aria-live="polite">1</span>
+                        <span class="counter-label">personas</span>
+                        <button class="counter-btn" type="button" data-guests="1" aria-label="Una persona más">+</button>
+                      </div>
+                    </div>
+                    <div class="step-btns">
+                      <button class="btn-back" type="button" data-go="0">Atrás</button>
+                      <button class="btn btn-oro" type="button" data-go="2">Revisar</button>
+                    </div>
+                  </div>
+        
+                  <!-- Paso 3: resumen -->
+                  <div class="rsvp-step" id="step2">
+                    <dl class="summary" id="rsvpSummary"></dl>
+                    <button class="btn btn-oro" type="button" id="rsvpSubmit">Confirmar asistencia</button>
+                    <div class="step-btns">
+                      <button class="btn-back" type="button" data-go="1">Editar</button>
+                    </div>
+                  </div>
+        
+                  <div class="step-dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
+                </div>
+        
+                <!-- Enviado -->
+                <div class="rsvp-done" id="rsvpSuccess" hidden>
+                  <p class="rsvp-done-title">¡Gracias, <span id="rsvpSuccessName"></span>!</p>
+                  <p class="rsvp-done-sub" id="rsvpSuccessSub"></p>
+                </div>
+              </div>
+    </section>
+
+    <!-- ===== DESPEDIDA ===== -->
+    <section class="sec sec-hueso abierta despedida" id="despedida">
+      <article class="tarjeta cierre rev">
+        <span class="chispas" data-n="14" aria-hidden="true"></span>
+        <p class="farewell oro">¡Los esperamos!</p>
+        <span class="orn floron" data-arte="floron" data-tono="oro" aria-hidden="true"></span>
+        <p class="firma">Familia<br>Ramírez Torres</p>
+        <span class="orn esquina esq-l" data-arte="esquina" data-tono="oro" aria-hidden="true"></span>
+        <span class="orn esquina esq-r" data-arte="esquina" data-tono="oro" aria-hidden="true"></span>
+      </article>
+      <p class="promo">¿Quieres una invitación así para tu evento? <button class="promo-link" type="button" id="contactOpen">Contáctame</button></p>
+    </section>
+
+  </main>
+
+  <!-- ===== Modal: guardar en calendario ===== -->
+  <div class="modal" id="calModal" role="dialog" aria-modal="true" aria-labelledby="calTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      <p class="modal-title" id="calTitle">Guardar recordatorio</p>
+      <p class="modal-sub">Se añadirá un recordatorio 7 días antes del evento para que no te pierdas este gran día.</p>
+      <dl class="modal-devices">
+        <div><dt>Android</dt><dd>Se abrirá Google Calendar para que guardes el evento con un solo toque.</dd></div>
+        <div><dt>iPhone</dt><dd>Se descargará un archivo de calendario. Solo ábrelo y confirma para agregarlo.</dd></div>
+      </dl>
+      <button class="btn btn-azul" type="button" id="calConfirm">Agregar al calendario</button>
+    </div>
+  </div>
+
+  <!-- ===== Modal: contacto (promoción de Siempre Invitados) ===== -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      <p class="modal-title" id="contactTitle">Crea invitaciones para tu evento</p>
+      <p class="modal-sub">Diseños únicos y personalizados para que tu celebración sea inolvidable. Escríbenos y cuéntanos sobre tu evento.</p>
+      <a class="btn btn-whatsapp" href="https://wa.me/5215658936778?text=Hola%2C%20me%20ayudas%20a%20crear%20una%20invitaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Botón flotante: confirmar sin tener que bajar hasta el final -->
+  <a class="float-btn" id="floatBtn" href="#rsvp">Confirmar asistencia</a>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="arte.js" defer></script>
+  <script src="invitacion.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
